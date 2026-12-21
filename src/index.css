@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080c18;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+/* 🎨 Arkaplan fotoğrafı */
+body {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* Arkaplanın üzerine hafif overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 9, 19, 0.5);  /* %50 opaklık */
+  z-index: 0;
+  pointer-events: none;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+/* Mobilde taşmayı önle */
+@media (max-width: 768px) {
+  /* Tablolar yatay kaydırma */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  
+  /* Form input'ları tam genişlik */
+  input, select, textarea, button {
+    min-height: 44px;
+  }
+  
+  /* Kartlar tam genişlik */
+  .grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Mobil taşma önleme */
+@media (max-width: 768px) {
+  /* Input'lar taşmasın */
+  input, select, textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+  
+  /* Uzun kelimeler taşmasın */
+  * {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+  
+  /* Tablolar yatay kaydırma */
+  .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+/* Mobil: Tüm grid child'ları tam genişlik */
+@media (max-width: 1024px) {
+  .lg\:col-span-6,
+  .lg\:col-span-7,
+  .lg\:col-span-5,
+  .lg\:col-span-4,
+  .lg\:col-span-3,
+  .lg\:col-span-8,
+  .lg\:col-span-9 {
+    grid-column: span 12 / span 12 !important;
+  }
+}
+/* Mobil: lg:col-span-6 gibi sınıfları tam genişlik yap */
+@media (max-width: 1023px) {
+  [class*="lg:col-span-"] {
+    grid-column: span 12 / span 12 !important;
+  }
+}
