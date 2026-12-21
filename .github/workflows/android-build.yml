@@ -17,6 +17,10 @@ jobs:
           distribution: 'temurin'
       - name: Install Node dependencies
         run: npm install
+      - name: Build web app
+        run: npm run build
+      - name: Sync Capacitor to Android
+        run: npx cap sync android
       - name: Build with Gradle
         run: |
           cd android
