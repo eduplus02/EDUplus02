@@ -788,11 +788,12 @@ export function MessagesPanel({
       // Bu öğrencilerin velileri
       const studentNames = new Set(teacherStudents.map((s) => s.name));
 
+      const veliEntries = [];
       studentNames.forEach((studentName) => {
         const student = teacherStudents.find((s) => s.name === studentName);
         if (!student) return;
 
-        list.push({
+        veliEntries.push({
           id: `veli-${student.id}`,
           name: `${student.name} Velisi`,
           role: 'Veli',
@@ -802,6 +803,7 @@ export function MessagesPanel({
           studentId: student.id,
         });
       });
+      list.push(...veliEntries);
 
       // 2. Öğretmenin branşındaki şube yöneticileri
       const teacherBranch =
@@ -836,6 +838,18 @@ export function MessagesPanel({
         });
       });
 
+      // 3. Tüm velilere toplu mesaj seçeneği
+      if (veliEntries.length > 0) {
+        list.unshift({
+          id: 'all-veli',
+          name: 'Tüm Veliler',
+          role: 'Tüm Veliler',
+          branch: teacherBranchLabel || institution.activeBranch,
+          detail: `Tüm Veliler • ${teacherBranchLabel || institution.activeBranch}`,
+          recipients: veliEntries,
+        });
+      }
+
       return list;
     }
 
@@ -846,11 +860,31 @@ export function MessagesPanel({
           ? activeManager.branch
           : institution.activeBranch;
 
-      // 1. Şubedeki tüm veliler
+      // 0. Tüm velilere toplu mesaj seçeneği
       const branchStudents = institutionStudents.filter(
         (s) => s.branch === managerBranch
       );
 
+      if (branchStudents.length > 0) {
+        list.unshift({
+          id: 'all-veli',
+          name: 'Tüm Veliler',
+          role: 'Tüm Veliler',
+          branch: managerBranch,
+          detail: `Tüm Veliler • ${managerBranch}`,
+          recipients: branchStudents.map((s) => ({
+            id: `veli-${s.id}`,
+            name: `${s.name} Velisi`,
+            role: 'Veli',
+            branch: s.branch,
+            detail: `${s.name} Velisi • ${s.branch}`,
+            studentName: s.name,
+            studentId: s.id,
+          })),
+        });
+      }
+
+      // 1. Şubedeki tüm veliler
       branchStudents.forEach((student) => {
         list.push({
           id: `veli-${student.id}`,
@@ -1117,7 +1151,9 @@ export function MessagesPanel({
     if (!chatText.trim() && pendingAttachments.length === 0) return;
 
     const targetRecipient =
-      activeConversation && activeConvId
+      activeRecipient?.id === 'all-veli'
+        ? activeRecipient
+        : activeConversation && activeConvId
         ? {
             id: activeConversation.recipientId,
             name: activeConversation.recipientName,
@@ -1143,26 +1179,36 @@ export function MessagesPanel({
             : 'Branş Öğretmeni'
           : `${activeRole}`);
 
-    onSendDirectMessage(institution.id, {
-      conversationId: activeConversation?.id || null,
-      studentName:
-        activeConversation?.studentName ||
-        selectedStudentName ||
-        'Genel Veli İletişimi',
-      studentId: studentObj?.id || null,
-      branch:
-        activeConversation?.branch ||
-        studentObj?.branch ||
-        targetRecipient.branch ||
-        institution.activeBranch,
-      recipientId: targetRecipient.id,
-      recipientName: targetRecipient.name,
-      recipientRole: targetRecipient.role,
-      recipientDetail: targetRecipient.detail,
-      senderRole: activeRole,
-      senderName,
-      text: chatText.trim(),
-      attachments: pendingAttachments,
+    const recipients =
+      targetRecipient.id === 'all-veli' && targetRecipient.recipients
+        ? targetRecipient.recipients
+        : [targetRecipient];
+
+    recipients.forEach((recipient) => {
+      onSendDirectMessage(institution.id, {
+        conversationId: recipient.id === 'all-veli'
+          ? null
+          : activeConversation?.id || null,
+        studentName:
+          recipient.studentName ||
+          activeConversation?.studentName ||
+          selectedStudentName ||
+          'Genel Veli İletişimi',
+        studentId: recipient.studentId ?? studentObj?.id ?? null,
+        branch:
+          recipient.branch ||
+          activeConversation?.branch ||
+          studentObj?.branch ||
+          institution.activeBranch,
+        recipientId: recipient.id,
+        recipientName: recipient.name,
+        recipientRole: recipient.role,
+        recipientDetail: recipient.detail,
+        senderRole: activeRole,
+        senderName,
+        text: chatText.trim(),
+        attachments: pendingAttachments,
+      });
     });
 
     setChatText('');
@@ -1270,6 +1316,18 @@ export function MessagesPanel({
                 <optgroup label="👨‍🏫 Branş Öğretmenleri">
                   {recipientOptions
                     .filter((r) => r.role === 'Öğretmen')
+                    .map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.name} — {r.detail}
+                      </option>
+                    ))}
+                </optgroup>
+              )}
+              {recipientOptions.filter((r) => r.role === 'Tüm Veliler')
+                .length > 0 && (
+                <optgroup label="👨‍👩‍👧 Tüm Veliler">
+                  {recipientOptions
+                    .filter((r) => r.role === 'Tüm Veliler')
                     .map((r) => (
                       <option key={r.id} value={r.id}>
                         {r.name} — {r.detail}
