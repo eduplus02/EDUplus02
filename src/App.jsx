@@ -51,7 +51,7 @@ const NAV_ITEMS = [
   { id: 'attendance', label: 'Devamsızlık & Yoklama', icon: CalendarCheck },
   { id: 'schedule', label: 'Ders & Deneme Programı', icon: CalendarDays },
   { id: 'accounting', label: 'Muhasebe (Gelir/Gider)', icon: Wallet },
-  { id: 'messages', label: 'Mesaj & Duyurular', icon: MessageSquare, badge: 2 },
+  { id: 'messages', label: 'Mesajlaşma', icon: MessageSquare, badge: 2 },
   { id: 'settings', label: 'Yönetim & Ayarlar', icon: Settings },
 ];
 
@@ -200,6 +200,7 @@ export default function App() {
   if (activeRole === 'Şube Yöneticisi') {
     const branch = activeManager?.branch || activeInstitution.activeBranch;
     const f = (arr) => (arr || []).filter((item) => branchMatches(item?.branch, branch));
+    const branchStudentIds = new Set((activeInstitution.students || []).filter((s) => s.branch === branch).map((s) => s.id));
 
     return {
       ...activeInstitution,
@@ -211,6 +212,9 @@ export default function App() {
       makeupRequests: f(activeInstitution.makeupRequests),
       messages: (activeInstitution.messages || []).filter(
         (m) => !m.branch || branchMatches(m.branch, branch) || m.branch === 'ALL'
+      ),
+      directConversations: (activeInstitution.directConversations || []).filter(
+        (c) => c.studentId === null || branchStudentIds.has(c.studentId)
       ),
     };
   }
@@ -279,6 +283,12 @@ export default function App() {
       (m) =>
         studentNames.has(m.studentName) ||
         norm(m.teacherName) === norm(teacherName)
+    ),
+    messages: (activeInstitution.messages || []).filter(
+      (m) => !m.branch || branchMatches(m.branch, teacherBranch) || m.branch === 'ALL'
+    ),
+    directConversations: (activeInstitution.directConversations || []).filter(
+      (c) => c.studentId === null || studentIds.has(c.studentId)
     ),
   };
 }
