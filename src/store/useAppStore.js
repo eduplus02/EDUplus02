@@ -97,6 +97,13 @@ export const useAppStore = create((set, get) => ({
   managers: [],
   institutions: [],
 
+  // ==================== BİLDİRİM STATE ====================
+  notifications: {
+    permission: 'default',
+    permissionRequested: false,
+    list: [],
+  },
+
   // ==================== HELPERS ====================
   setState: (updater) => {
     const prev = get();
@@ -921,6 +928,74 @@ export const useAppStore = create((set, get) => ({
       }
     } catch (error) {
       console.error('❌ Mark messages read hatası:', error);
+    }
+  },
+
+  // ==================== BİLDİRİM İŞLEMLERİ ====================
+  setNotificationsPermission: (permission) => {
+    set((prev) => ({
+      notifications: { ...prev.notifications, permission },
+    }));
+  },
+
+  setPermissionRequested: (requested) => {
+    set((prev) => ({
+      notifications: { ...prev.notifications, permissionRequested: requested },
+    }));
+  },
+
+  addNotification: (notification) => {
+    set((prev) => ({
+      notifications: {
+        ...prev.notifications,
+        list: [notification, ...prev.notifications.list],
+      },
+    }));
+  },
+
+  removeNotification: (notificationId) => {
+    set((prev) => ({
+      notifications: {
+        ...prev.notifications,
+        list: prev.notifications.list.filter((n) => n.id !== notificationId),
+      },
+    }));
+  },
+
+  clearNotifications: () => {
+    set((prev) => ({
+      notifications: { ...prev.notifications, list: [] },
+    }));
+  },
+
+  markNotificationAsRead: (notificationId) => {
+    set((prev) => ({
+      notifications: {
+        ...prev.notifications,
+        list: prev.notifications.list.map((n) =>
+          n.id === notificationId ? { ...n, read: true } : n
+        ),
+      },
+    }));
+  },
+
+  requestNotificationPermission: async () => {
+    const state = get();
+    if (state.notifications.permissionRequested) return state.notifications.permission;
+
+    try {
+      const permission = await Notification.requestPermission();
+      set({
+        notifications: {
+          permission,
+          permissionRequested: true,
+          list: state.notifications.list,
+        },
+      });
+      return permission;
+    } catch (error) {
+      console.error('❌ Bildirim izni istenirken hata:', error);
+      return 'denied';
     }
   },
 }));
