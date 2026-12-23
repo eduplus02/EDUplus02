@@ -665,7 +665,7 @@ const eligibleStudents = useMemo(() => {
   ].includes(activeRole);
 
   return (
-    <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020] p-6 shadow-xl">
+    <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-6 shadow-xl">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
         <div>
           <h3 className="text-base font-bold text-white">
@@ -678,7 +678,7 @@ const eligibleStudents = useMemo(() => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 text-xs">
-          <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-[#080d1a] px-3 py-1.5">
+          <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm px-3 py-1.5">
             <Filter className="h-3.5 w-3.5 text-indigo-400" />
             <span className="text-slate-400">Şube:</span>
             <select
@@ -686,18 +686,18 @@ const eligibleStudents = useMemo(() => {
               onChange={(e) => onBranchFilterChange(e.target.value)}
               className="bg-transparent font-semibold text-white focus:outline-none"
             >
-              <option value="ALL" className="bg-[#0d1428]">
+              <option value="ALL" className="bg-[#0d1428]/25 backdrop-blur-sm">
                 Tüm Şubeler ({validBranches.length})
               </option>
               {validBranches.map((branch) => (
-                <option key={branch} value={branch} className="bg-[#0d1428]">
+                <option key={branch} value={branch} className="bg-[#0d1428]/25 backdrop-blur-sm">
                   {branch}
                 </option>
               ))}
             </select>
           </div>
 
-          <div className="rounded-xl border border-slate-800 bg-[#080d1a] px-3 py-2">
+          <div className="rounded-xl border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm px-3 py-2">
             <span className="text-slate-400">Öğrenci: </span>
             <span className="font-bold text-white">{students.length}</span>
           </div>
@@ -735,7 +735,7 @@ const eligibleStudents = useMemo(() => {
           className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
             tab === 'students'
               ? 'bg-indigo-600 text-white'
-              : 'border border-slate-800 bg-[#080d1a] text-slate-400 hover:text-white'
+              : 'border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm text-slate-400 hover:text-white'
           }`}
         >
           <Users className="h-3.5 w-3.5" />
@@ -748,7 +748,7 @@ const eligibleStudents = useMemo(() => {
           className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
             tab === 'lessons'
               ? 'bg-indigo-600 text-white'
-              : 'border border-slate-800 bg-[#080d1a] text-slate-400 hover:text-white'
+              : 'border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm text-slate-400 hover:text-white'
           }`}
         >
           <BookOpen className="h-3.5 w-3.5" />
@@ -764,7 +764,7 @@ const eligibleStudents = useMemo(() => {
             className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
               tab === 'accounting'
                 ? 'bg-indigo-600 text-white'
-                : 'border border-slate-800 bg-[#080d1a] text-slate-400 hover:text-white'
+                : 'border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm text-slate-400 hover:text-white'
             }`}
           >
             <Wallet className="h-3.5 w-3.5" />
@@ -778,7 +778,7 @@ const eligibleStudents = useMemo(() => {
           className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
             tab === 'attendance'
               ? 'bg-indigo-600 text-white'
-              : 'border border-slate-800 bg-[#080d1a] text-slate-400 hover:text-white'
+              : 'border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm text-slate-400 hover:text-white'
           }`}
         >
           <CalendarCheck className="h-3.5 w-3.5" />
@@ -791,7 +791,7 @@ const eligibleStudents = useMemo(() => {
           className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
             tab === 'exams'
               ? 'bg-indigo-600 text-white'
-              : 'border border-slate-800 bg-[#080d1a] text-slate-400 hover:text-white'
+              : 'border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm text-slate-400 hover:text-white'
           }`}
         >
           <Award className="h-3.5 w-3.5" />
@@ -804,7 +804,7 @@ const eligibleStudents = useMemo(() => {
           {rolePermissions.canEditStudents ? (
             <form
               onSubmit={handleStudentSubmit}
-              className="space-y-3 rounded-xl border border-slate-800/70 bg-[#080d1a] p-4"
+              className="space-y-3 rounded-xl border border-slate-800/70 bg-[#080d1a]/25 backdrop-blur-sm p-4"
             >
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
                 <div>
@@ -815,7 +815,7 @@ const eligibleStudents = useMemo(() => {
                     type="text"
                     {...studentForm.register('name')}
                     placeholder="Örn: Ali Veli"
-                    className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       studentForm.formState.errors.name
                         ? 'border-rose-500'
                         : 'border-slate-800 focus:border-indigo-500'
@@ -836,7 +836,7 @@ const eligibleStudents = useMemo(() => {
                     type="text"
                     {...studentForm.register('grade')}
                     placeholder="12. Sınıf"
-                    className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       studentForm.formState.errors.grade
                         ? 'border-rose-500'
                         : 'border-slate-800 focus:border-indigo-500'
@@ -857,7 +857,7 @@ const eligibleStudents = useMemo(() => {
                     type="text"
                     {...studentForm.register('parentPhone')}
                     placeholder="05XX..."
-                    className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       studentForm.formState.errors.parentPhone
                         ? 'border-rose-500'
                         : 'border-slate-800 focus:border-indigo-500'
@@ -878,7 +878,7 @@ const eligibleStudents = useMemo(() => {
                     type="text"
                     {...studentForm.register('packageName')}
                     placeholder="TYT-AYT Paket"
-                    className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       studentForm.formState.errors.packageName
                         ? 'border-rose-500'
                         : 'border-slate-800 focus:border-indigo-500'
@@ -899,7 +899,7 @@ const eligibleStudents = useMemo(() => {
                   </label>
                   <select
                     {...studentForm.register('subject')}
-                    className={`w-full rounded-lg border bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none ${
                       studentForm.formState.errors.subject
                         ? 'border-rose-500'
                         : 'border-slate-800 focus:border-indigo-500'
@@ -933,7 +933,7 @@ const eligibleStudents = useMemo(() => {
                           className={`rounded-lg border px-3 py-1.5 text-[11px] font-medium transition ${
                             active
                               ? 'border-indigo-500 bg-indigo-500/20 text-indigo-200'
-                              : 'border-slate-800 bg-[#0d1428] text-slate-400 hover:border-slate-600'
+                              : 'border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm text-slate-400 hover:border-slate-600'
                           }`}
                         >
                           {active ? '✓ ' : ''}
@@ -966,7 +966,7 @@ const eligibleStudents = useMemo(() => {
                           className={`rounded-lg border px-3 py-1.5 text-[11px] font-medium transition ${
                             active
                               ? 'border-indigo-500 bg-indigo-500/20 text-indigo-200'
-                              : 'border-slate-800 bg-[#0d1428] text-slate-400 hover:border-slate-600'
+                              : 'border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm text-slate-400 hover:border-slate-600'
                           }`}
                         >
                           {active ? '✓ ' : ''}
@@ -986,7 +986,7 @@ const eligibleStudents = useMemo(() => {
                     type="number"
                     min="1"
                     {...studentForm.register('totalLessons')}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
                   />
                   {studentForm.formState.errors.totalLessons && (
                     <p className="mt-1 text-[10px] text-rose-400">
@@ -1002,7 +1002,7 @@ const eligibleStudents = useMemo(() => {
                   <input
                     type="date"
                     {...studentForm.register('dueDate')}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
                   />
                   {studentForm.formState.errors.dueDate && (
                     <p className="mt-1 text-[10px] text-rose-400">
@@ -1021,7 +1021,7 @@ const eligibleStudents = useMemo(() => {
                         type="number"
                         {...studentForm.register('fee')}
                         placeholder="30000"
-                        className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                        className={`w-full rounded-lg border bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                           studentForm.formState.errors.fee
                             ? 'border-rose-500'
                             : 'border-slate-800 focus:border-indigo-500'
@@ -1042,7 +1042,7 @@ const eligibleStudents = useMemo(() => {
                         type="number"
                         {...studentForm.register('paid')}
                         placeholder="15000"
-                        className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                        className={`w-full rounded-lg border bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                           studentForm.formState.errors.paid
                             ? 'border-rose-500'
                             : 'border-slate-800 focus:border-indigo-500'
@@ -1056,7 +1056,7 @@ const eligibleStudents = useMemo(() => {
                     </div>
                   </>
                 ) : (
-                  <div className="flex items-center rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-[11px] text-slate-500">
+                  <div className="flex items-center rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-[11px] text-slate-500">
                     Ücret gizli
                   </div>
                 )}
@@ -1072,7 +1072,7 @@ const eligibleStudents = useMemo(() => {
               </button>
             </form>
           ) : (
-            <div className="flex items-center gap-2 rounded-xl border border-slate-800/70 bg-[#080d1a] px-3.5 py-2.5 text-xs text-slate-400">
+            <div className="flex items-center gap-2 rounded-xl border border-slate-800/70 bg-[#080d1a]/25 backdrop-blur-sm px-3.5 py-2.5 text-xs text-slate-400">
               <Lock className="h-3.5 w-3.5 text-indigo-400" />
               <span>Bu rolde öğrenci ekleme yetkiniz yok. Sadece listeyi görüntüleyebilirsiniz.</span>
             </div>
@@ -1080,7 +1080,7 @@ const eligibleStudents = useMemo(() => {
 
           <div className="overflow-x-auto rounded-xl border border-slate-800/80">
             <table className="w-full text-left text-xs min-w-[950px]">
-              <thead className="bg-[#080d1a] text-slate-400">
+              <thead className="bg-[#080d1a]/25 backdrop-blur-sm text-slate-400">
                 <tr>
                   <th className="px-4 py-3 whitespace-nowrap">Öğrenci & Sınıf</th>
                   <th className="px-4 py-3 whitespace-nowrap">Veli Bilgisi</th>
@@ -1093,7 +1093,7 @@ const eligibleStudents = useMemo(() => {
                   <th className="px-4 py-3 text-right whitespace-nowrap">İşlem</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70 bg-[#0b1020]">
+              <tbody className="divide-y divide-slate-800/70 bg-[#0b1020]/30 backdrop-blur-md">
                 {students.map((stu) => {
                   const totalL = Number(stu.totalLessons) || 32;
                   const usedL = Number(stu.usedLessons) || 0;
@@ -1231,7 +1231,7 @@ const eligibleStudents = useMemo(() => {
           {rolePermissions.canEditLessons && (
             <form
               onSubmit={handleLessonSubmit}
-              className="space-y-3 rounded-xl border border-slate-800/70 bg-[#080d1a] p-4"
+              className="space-y-3 rounded-xl border border-slate-800/70 bg-[#080d1a]/25 backdrop-blur-sm p-4"
             >
               <div className="grid grid-cols-1 gap-2.5 md:grid-cols-4">
                 <div>
@@ -1240,7 +1240,7 @@ const eligibleStudents = useMemo(() => {
                     value={lessonTitle}
                     onChange={(e) => setLessonTitle(e.target.value)}
                     placeholder="Ders Başlığı *"
-                    className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       lessonTitle.trim() ? '' : 'border-rose-500'
                     }`}
                   />
@@ -1255,7 +1255,7 @@ const eligibleStudents = useMemo(() => {
                   <select
                     value={lessonSubject}
                     onChange={(e) => setLessonSubject(e.target.value)}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                   >
                     {(institution.subjects || ['Matematik']).map((sub) => (
                       <option key={sub} value={sub}>
@@ -1269,7 +1269,7 @@ const eligibleStudents = useMemo(() => {
                   <select
                     value={lessonBranch}
                     onChange={(e) => setLessonBranch(e.target.value)}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                   >
                     {validBranches.map((b) => (
                       <option key={b} value={b}>
@@ -1283,7 +1283,7 @@ const eligibleStudents = useMemo(() => {
                   <select
                     value={lessonDay}
                     onChange={(e) => setLessonDay(e.target.value)}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                   >
                     {['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'].map((d) => (
                       <option key={d} value={d}>
@@ -1299,7 +1299,7 @@ const eligibleStudents = useMemo(() => {
                   <select
                     value={lessonTeacher}
                     onChange={(e) => setLessonTeacher(e.target.value)}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                   >
                     {['', ...(institution.teachers || [])].map((t) => (
                       <option key={t.id || t.name || ''} value={t.id || t.name || ''}>
@@ -1313,7 +1313,7 @@ const eligibleStudents = useMemo(() => {
                   <select
                     value={lessonCapacity}
                     onChange={(e) => setLessonCapacity(Number(e.target.value))}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                   >
                     <option value={6}>6</option>
                     <option value={12}>12</option>
@@ -1328,7 +1328,7 @@ const eligibleStudents = useMemo(() => {
                     value={lessonTime}
                     onChange={(e) => setLessonTime(e.target.value)}
                     placeholder="Saat (17:00 - 18:30)"
-                    className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       lessonTime.trim() ? '' : 'border-rose-500'
                     }`}
                   />
@@ -1338,7 +1338,7 @@ const eligibleStudents = useMemo(() => {
                   <select
                     value={mkStudent}
                     onChange={(e) => setMkStudent(e.target.value)}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                   >
                     <option value="">Öğrenci Seçin</option>
                     {eligibleStudents.map((s) => (
@@ -1384,7 +1384,7 @@ const eligibleStudents = useMemo(() => {
                     <select
                       value={mkStudent}
                       onChange={(e) => setMkStudent(e.target.value)}
-                      className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                      className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                     >
                       <option value="">Öğrenci Seçin</option>
                       {eligibleStudents.map((s) => (
@@ -1399,7 +1399,7 @@ const eligibleStudents = useMemo(() => {
                     <select
                       value={mkOriginalLesson}
                       onChange={(e) => setMkOriginalLesson(e.target.value)}
-                      className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                      className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                     >
                       {lessons.length === 0 && (
                         <option value="Haftalık Ders">
@@ -1418,7 +1418,7 @@ const eligibleStudents = useMemo(() => {
                     <select
                       value={mkDay}
                       onChange={(e) => setMkDay(e.target.value)}
-                      className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                      className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                     >
                       {['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'].map((d) => (
                         <option key={d} value={d}>
@@ -1434,7 +1434,7 @@ const eligibleStudents = useMemo(() => {
                       value={mkTime}
                       onChange={(e) => setMkTime(e.target.value)}
                       placeholder="Saat (17:00 - 18:30)"
-                      className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none"
+                      className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1444,7 +1444,7 @@ const eligibleStudents = useMemo(() => {
                   value={mkReason}
                   onChange={(e) => setMkReason(e.target.value)}
                   placeholder="Sebep (örn. mazeret, iş seyahati...)"
-                  className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none"
                 />
 
                 <div className="flex items-center justify-between gap-2">
@@ -1466,7 +1466,7 @@ const eligibleStudents = useMemo(() => {
           <div className="mt-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h4 className="text-base font-bold text-white">Haftalık Ders Programı</h4>
-              <div className="inline-flex items-center rounded-lg border border-slate-800 bg-[#080d1a] p-1 text-xs">
+              <div className="inline-flex items-center rounded-lg border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm p-1 text-xs">
                 <button
                   type="button"
                   onClick={() => setScheduleViewMode('weekly')}
@@ -1493,14 +1493,14 @@ const eligibleStudents = useMemo(() => {
             </div>
 
             {lessons.length === 0 && makeupRequests.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-800 bg-[#080d1a] p-6 text-center text-sm text-slate-400">
+              <div className="rounded-xl border border-dashed border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm p-6 text-center text-sm text-slate-400">
                 Henüz ders eklenmedi. Yukarıdaki formdan <strong className="text-indigo-300">Ders Ekle</strong> butonu ile ilk dersinizi ekleyin.
               </div>
             ) : scheduleViewMode === 'weekly' ? (
               <div className="overflow-x-auto rounded-xl border border-slate-800/80">
                 <table className="w-full min-w-[900px] border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#080d1a]">
+                    <tr className="bg-[#080d1a]/25 backdrop-blur-sm">
                       <th className="border-b border-r border-slate-800 px-3 py-2.5 text-left font-semibold text-slate-400">
                         Saat
                       </th>
@@ -1516,7 +1516,7 @@ const eligibleStudents = useMemo(() => {
                   </thead>
                   <tbody>
                     {uniqueTimeSlots.map((slot) => (
-                      <tr key={slot} className="bg-[#0b1020]">
+                      <tr key={slot} className="bg-[#0b1020]/30 backdrop-blur-md">
                         <td className="border-b border-r border-slate-800 px-3 py-2.5 font-semibold whitespace-nowrap text-slate-300">
                           {slot}
                         </td>
@@ -1574,7 +1574,7 @@ const eligibleStudents = useMemo(() => {
             ) : (
               <div className="overflow-x-auto rounded-xl border border-slate-800/80">
                 <table className="w-full min-w-[700px] text-left text-xs">
-                  <thead className="bg-[#080d1a] text-slate-400">
+                  <thead className="bg-[#080d1a]/25 backdrop-blur-sm text-slate-400">
                     <tr>
                       <th className="px-4 py-3">Ders</th>
                       <th className="px-4 py-3">Branş</th>
@@ -1588,7 +1588,7 @@ const eligibleStudents = useMemo(() => {
                       )}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70 bg-[#0b1020]">
+                  <tbody className="divide-y divide-slate-800/70 bg-[#0b1020]/30 backdrop-blur-md">
                     {lessons.map((l) => (
                       <tr key={l.id || `${l.title}-${l.day}-${l.time}`} className="hover:bg-slate-900/50">
                         <td className="px-4 py-2.5 font-semibold text-white">{l.title}</td>
@@ -1707,14 +1707,14 @@ const eligibleStudents = useMemo(() => {
           {rolePermissions.canEditFinancials && (
             <form
               onSubmit={handleAccountingSubmit}
-              className="space-y-3 rounded-xl border border-slate-800/70 bg-[#080d1a] p-4"
+              className="space-y-3 rounded-xl border border-slate-800/70 bg-[#080d1a]/25 backdrop-blur-sm p-4"
             >
               <div className="grid grid-cols-1 gap-2.5 md:grid-cols-6">
                 <div>
                   <select
                     value={accType}
                     onChange={(e) => setAccType(e.target.value)}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                   >
                     <option value="Gelir">Gelir</option>
                     <option value="Gider">Gider</option>
@@ -1725,7 +1725,7 @@ const eligibleStudents = useMemo(() => {
                   <select
                     value={accCategory}
                     onChange={(e) => setAccCategory(e.target.value)}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                   >
                     <option value="Öğrenci Taksiti">Öğrenci Taksiti</option>
                     <option value="Aidat">Aidat</option>
@@ -1740,7 +1740,7 @@ const eligibleStudents = useMemo(() => {
                     value={accDesc}
                     onChange={(e) => setAccDesc(e.target.value)}
                     placeholder="Açıklama"
-                    className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       accDesc.trim()
                         ? 'border-slate-800 focus:border-indigo-500'
                         : 'border-rose-500'
@@ -1752,7 +1752,7 @@ const eligibleStudents = useMemo(() => {
                   <select
                     value={accBranch}
                     onChange={(e) => setAccBranch(e.target.value)}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                   >
                     {validBranches.map((b) => (
                       <option key={b} value={b}>
@@ -1769,7 +1769,7 @@ const eligibleStudents = useMemo(() => {
                     onChange={(e) => setAccAmount(Number(e.target.value))}
                     min={0}
                     placeholder="Tutar"
-                    className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       accAmount > 0
                         ? 'border-slate-800 focus:border-indigo-500'
                         : 'border-rose-500'
@@ -1817,7 +1817,7 @@ const eligibleStudents = useMemo(() => {
                     .map((a) => (
                       <div
                         key={a.id}
-                        className="flex items-center justify-between gap-2 rounded-lg border border-slate-800/50 bg-[#0d1428] px-3 py-2"
+                        className="flex items-center justify-between gap-2 rounded-lg border border-slate-800/50 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2"
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
@@ -1874,14 +1874,14 @@ const eligibleStudents = useMemo(() => {
                 e.preventDefault();
                 handleSaveAttendance();
               }}
-              className="space-y-3 rounded-xl border border-slate-800/70 bg-[#080d1a] p-4"
+              className="space-y-3 rounded-xl border border-slate-800/70 bg-[#080d1a]/25 backdrop-blur-sm p-4"
             >
               <div className="grid grid-cols-1 gap-2.5 md:grid-cols-4">
                 <div>
                   <select
                     value={selectedAttendanceLesson}
                     onChange={(e) => setSelectedAttendanceLesson(e.target.value)}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:outline-none"
                   >
                     <option value="">Ders Seçin</option>
                     {lessons.map((l) => (
@@ -1897,7 +1897,7 @@ const eligibleStudents = useMemo(() => {
                     type="date"
                     value={attendanceDate}
                     onChange={(e) => setAttendanceDate(e.target.value)}
-                    className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                    className={`w-full rounded-lg border bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       attendanceDate ? '' : 'border-rose-500'
                     }`}
                   />
@@ -1952,7 +1952,7 @@ const eligibleStudents = useMemo(() => {
           )}
 
           {/* Yoklama İzgarası: Öğrenci × Durum */}
-          <div className="mt-2 rounded-xl border border-slate-800/70 bg-[#080d1a] overflow-hidden">
+          <div className="mt-2 rounded-xl border border-slate-800/70 bg-[#080d1a]/25 backdrop-blur-sm overflow-hidden">
             <div className="border-b border-slate-800/50 bg-[#0c1224]/50 px-4 py-2.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -2004,7 +2004,7 @@ const eligibleStudents = useMemo(() => {
                       >
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-3">
-                            <div className="flex-shrink-0 h-8 w-8 rounded-full bg-[#0d1428] border border-slate-700/50 flex items-center justify-center">
+                            <div className="flex-shrink-0 h-8 w-8 rounded-full bg-[#0d1428]/25 backdrop-blur-sm border border-slate-700/50 flex items-center justify-center">
                               <Users className="h-4 w-4 text-slate-400" />
                             </div>
                             <div>
@@ -2099,7 +2099,7 @@ const eligibleStudents = useMemo(() => {
           </div>
 
           {/* Geçmiş Kayıtlar Tablosu */}
-          <div className="mt-4 rounded-xl border border-slate-800/70 bg-[#080d1a] overflow-hidden">
+          <div className="mt-4 rounded-xl border border-slate-800/70 bg-[#080d1a]/25 backdrop-blur-sm overflow-hidden">
             <div className="border-b border-slate-800/50 bg-[#0c1224]/50 px-4 py-2.5">
               <div className="flex items-center justify-between gap-3">
                 <h4 className="font-bold text-white text-sm">
@@ -2110,7 +2110,7 @@ const eligibleStudents = useMemo(() => {
                   <select
                     value={attendanceHistoryFilter}
                     onChange={(e) => setAttendanceHistoryFilter(e.target.value)}
-                    className="rounded-lg border border-slate-800 bg-[#0d1428] px-2 py-1 text-xs text-white focus:outline-none"
+                    className="rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2 py-1 text-xs text-white focus:outline-none"
                   >
                     <option value="DAILY">Günlük</option>
                     <option value="ALL">Tümü</option>
@@ -2119,7 +2119,7 @@ const eligibleStudents = useMemo(() => {
                     <select
                       value={selectedHistoryStudent}
                       onChange={(e) => setSelectedHistoryStudent(e.target.value)}
-                      className="rounded-lg border border-slate-800 bg-[#0d1428] px-2 py-1 text-xs text-white focus:outline-none"
+                      className="rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2 py-1 text-xs text-white focus:outline-none"
                     >
                       <option value="">Tüm Öğrenciler</option>
                       {(students || []).map((s) => (
@@ -2210,7 +2210,7 @@ const eligibleStudents = useMemo(() => {
           {rolePermissions.canEditExams && (
             <form
               onSubmit={handleExamSubmit}
-              className="space-y-2.5 rounded-xl border border-slate-800/70 bg-[#080d1a] p-3.5"
+              className="space-y-2.5 rounded-xl border border-slate-800/70 bg-[#080d1a]/25 backdrop-blur-sm p-3.5"
             >
               <div className="grid grid-cols-1 gap-2.5 md:grid-cols-6">
                 <div className="md:col-span-2">
@@ -2219,7 +2219,7 @@ const eligibleStudents = useMemo(() => {
                     value={examTitle}
                     onChange={(e) => setExamTitle(e.target.value)}
                     placeholder="Deneme Sınavı Adı *"
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
                   />
                 </div>
 
@@ -2228,7 +2228,7 @@ const eligibleStudents = useMemo(() => {
                   <select
                     value={examStudent}
                     onChange={(e) => setExamStudent(e.target.value)}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
                   >
                     <option value="">Öğrenci Seçin</option>
                     {eligibleStudents.map((s) => (
@@ -2243,7 +2243,7 @@ const eligibleStudents = useMemo(() => {
                   <select
                     value={examBranch}
                     onChange={(e) => setExamBranch(e.target.value)}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
                   >
                     {validBranches.map((b) => (
                       <option key={b} value={b}>
@@ -2257,7 +2257,7 @@ const eligibleStudents = useMemo(() => {
                   <select
                     value={examSubject}
                     onChange={(e) => setExamSubject(e.target.value)}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
                   >
                     {(institution.subjects || ['Matematik']).map((sub) => (
                       <option key={sub} value={sub}>
@@ -2273,7 +2273,7 @@ const eligibleStudents = useMemo(() => {
                     value={examScore}
                     onChange={(e) => setExamScore(e.target.value)}
                     placeholder="Net / Puan (Örn: 25.0 Net)"
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-2 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
                   />
                   <button
                     type="submit"
@@ -2289,7 +2289,7 @@ const eligibleStudents = useMemo(() => {
 
           <div className="overflow-x-auto rounded-xl border border-slate-800/80">
             <table className="w-full text-left text-xs min-w-[700px]">
-              <thead className="bg-[#080d1a] text-slate-400">
+              <thead className="bg-[#080d1a]/25 backdrop-blur-sm text-slate-400">
                 <tr>
                   <th className="px-4 py-3">Tarih</th>
                   <th className="px-4 py-3">Deneme Sınavı</th>
@@ -2300,7 +2300,7 @@ const eligibleStudents = useMemo(() => {
                   <th className="px-4 py-3 text-right">İşlem</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70 bg-[#0b1020]">
+              <tbody className="divide-y divide-slate-800/70 bg-[#0b1020]/30 backdrop-blur-md">
                 {exams.map((ex) => (
                   <tr key={ex.id} className="hover:bg-slate-900/50">
                     <td className="px-4 py-3 text-slate-400">{ex.date}</td>
@@ -2339,10 +2339,10 @@ const eligibleStudents = useMemo(() => {
             onClick={() => setAttendanceModalStudent(null)}
           />
           <div
-            className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-slate-800 bg-[#0d1428] shadow-2xl"
+            className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 flex items-center justify-between border-b border-slate-800 bg-[#0d1428] px-4 py-3">
+            <div className="sticky top-0 flex items-center justify-between border-b border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-4 py-3">
               <div className="flex items-center gap-2">
                 <CalendarCheck className="h-4 w-4 text-indigo-400" />
                 <h3 className="text-sm font-bold text-white">

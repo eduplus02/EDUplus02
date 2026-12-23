@@ -81,7 +81,7 @@ export default function ChangePasswordModal({
 
     return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl border border-indigo-500/30 bg-[#0b1020] p-4 sm:p-6 shadow-2xl max-h-[95vh] overflow-y-auto">
+      <div className="w-full max-w-md rounded-2xl border border-indigo-500/30 bg-[#0b1020]/30 backdrop-blur-md p-4 sm:p-6 shadow-2xl max-h-[95vh] overflow-y-auto">
         <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3.5">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600/20 text-indigo-400">
@@ -134,7 +134,7 @@ export default function ChangePasswordModal({
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Şu anki şifreniz"
                 disabled={isSubmitting || !!success}
-                className="w-full rounded-xl border border-slate-800 bg-[#080d1a] py-2.5 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+                className="w-full rounded-xl border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm py-2.5 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
               />
             </div>
           </div>
@@ -152,7 +152,7 @@ export default function ChangePasswordModal({
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="En az 6 karakter"
                 disabled={isSubmitting || !!success}
-                className="w-full rounded-xl border border-slate-800 bg-[#080d1a] py-2.5 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+                className="w-full rounded-xl border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm py-2.5 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
               />
             </div>
           </div>
@@ -170,7 +170,7 @@ export default function ChangePasswordModal({
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Yeni şifreyi tekrar girin"
                 disabled={isSubmitting || !!success}
-                className="w-full rounded-xl border border-slate-800 bg-[#080d1a] py-2.5 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
+                className="w-full rounded-xl border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm py-2.5 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60"
               />
             </div>
           </div>

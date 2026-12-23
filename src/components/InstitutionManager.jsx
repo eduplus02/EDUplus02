@@ -149,7 +149,7 @@ export default function InstitutionManager({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020] p-6 shadow-xl">
+    <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-6 shadow-xl">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
@@ -196,7 +196,7 @@ export default function InstitutionManager({
         {canCreateInstitution && (
           <form
             onSubmit={handleCreateSubmit}
-            className="space-y-3.5 rounded-xl border border-slate-800/70 bg-[#080d1a] p-4 col-span-12 lg:col-span-6"
+            className="space-y-3.5 rounded-xl border border-slate-800/70 bg-[#080d1a]/25 backdrop-blur-sm p-4 col-span-12 lg:col-span-6"
           >
             <div className="text-xs font-semibold uppercase tracking-wider text-indigo-400">
               Yeni Kurum Oluştur
@@ -209,7 +209,7 @@ export default function InstitutionManager({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Örn: Başarı Koleji & Kurs Merkezi"
-                className="min-w-0 rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="min-w-0 rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
@@ -221,7 +221,7 @@ export default function InstitutionManager({
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="Örn: Adıyaman / Kayseri"
-                  className="min-w-0 rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                  className="min-w-0 rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
                 />
               </div>
 
@@ -235,7 +235,7 @@ export default function InstitutionManager({
                   max="72"
                   value={makeupHours}
                   onChange={(e) => setMakeupHours(e.target.value)}
-                  className="min-w-0 rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
+                  className="min-w-0 rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -249,7 +249,7 @@ export default function InstitutionManager({
                 value={branchesText}
                 onChange={(e) => setBranchesText(e.target.value)}
                 placeholder="Merkez Şube, Doğu Kampüsü"
-                className="min-w-0 rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="min-w-0 rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
@@ -262,7 +262,7 @@ export default function InstitutionManager({
                 value={subjectsText}
                 onChange={(e) => setSubjectsText(e.target.value)}
                 placeholder="Matematik, Fizik, Yazılım"
-                className="min-w-0 rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="min-w-0 rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-sm text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
               />
             </div>
 
@@ -271,7 +271,7 @@ export default function InstitutionManager({
                 type="checkbox"
                 checked={seedDemoData}
                 onChange={(e) => setSeedDemoData(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-700 bg-[#0d1428] text-indigo-600 focus:ring-indigo-500"
+                className="h-4 w-4 rounded border-slate-700 bg-[#0d1428]/25 backdrop-blur-sm text-indigo-600 focus:ring-indigo-500"
               />
               <span>Kurum için başlangıç örnek öğrenci, ders ve muhasebe kaydı oluştur</span>
             </label>
@@ -288,7 +288,7 @@ export default function InstitutionManager({
 
         {/* Sağ: Mevcut Kurumlar Listesi, Şubeler & Branşlar */}
         <div
-          className={`col-span-12 flex flex-col justify-between space-y-4 rounded-xl border border-slate-800/70 bg-[#080d1a] p-4 ${
+          className={`col-span-12 flex flex-col justify-between space-y-4 rounded-xl border border-slate-800/70 bg-[#080d1a]/25 backdrop-blur-sm p-4 ${
     canCreateInstitution ? 'lg:col-span-6' : 'lg:col-span-12'
           }`}
         >
@@ -310,7 +310,7 @@ export default function InstitutionManager({
                     className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 transition ${
                       isSelected
                         ? 'border-indigo-500/60 bg-indigo-500/10'
-                        : 'border-slate-800 bg-[#0d1428] hover:border-slate-700'
+                        : 'border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm hover:border-slate-700'
                     }`}
                   >
                     <button
@@ -387,7 +387,7 @@ export default function InstitutionManager({
                   {activeInstitution.branches.map((branch) => (
                     <span
                       key={branch}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-[#0d1428] px-2.5 py-1 text-xs text-slate-200"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-[#0d1428]/25 backdrop-blur-sm px-2.5 py-1 text-xs text-slate-200"
                     >
                       <span>{branch}</span>
                       {activeInstitution.branches.length > 1 && (
@@ -410,7 +410,7 @@ export default function InstitutionManager({
                     value={newBranchName}
                     onChange={(e) => setNewBranchName(e.target.value)}
                     placeholder="Yeni şube adı ekle..."
-                    className="flex-1 rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                    className="flex-1 rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
                   />
                   <button
                     type="submit"
@@ -457,7 +457,7 @@ export default function InstitutionManager({
                     value={newSubjectName}
                     onChange={(e) => setNewSubjectName(e.target.value)}
                     placeholder="Kuruma yeni branş ekle (örn: Kimya, Robotik)..."
-                    className="flex-1 rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                    className="flex-1 rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
                   />
                   <button
                     type="submit"

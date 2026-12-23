@@ -145,7 +145,7 @@ export default function ManagerRegistryPanel({
   };
 
   return (
-    <div className="rounded-2xl border border-indigo-500/30 bg-[#0b1020] p-6 shadow-xl">
+    <div className="rounded-2xl border border-indigo-500/30 bg-[#0b1020]/30 backdrop-blur-md p-6 shadow-xl">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
         <div>
           <h3 className="flex items-center gap-2 text-base font-bold text-white">
@@ -169,7 +169,7 @@ export default function ManagerRegistryPanel({
 
       <form
         onSubmit={handleSubmit}
-        className="mb-6 rounded-xl border border-slate-800/80 bg-[#080d1a] p-4"
+        className="mb-6 rounded-xl border border-slate-800/80 bg-[#080d1a]/25 backdrop-blur-sm p-4"
       >
         <div className="mb-3 flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wider text-indigo-400">
@@ -201,7 +201,7 @@ export default function ManagerRegistryPanel({
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Örn: Selçuk Arslan"
-              className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
             />
           </div>
 
@@ -218,7 +218,7 @@ export default function ManagerRegistryPanel({
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Örn: selcuk.yonetici"
-                className="w-full rounded-lg border border-slate-800 bg-[#0d1428] py-2 pl-8 pr-3 text-xs font-medium text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm py-2 pl-8 pr-3 text-xs font-medium text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
               />
             </div>
           </div>
@@ -236,7 +236,7 @@ export default function ManagerRegistryPanel({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="En az 3 karakter"
-                className="w-full rounded-lg border border-slate-800 bg-[#0d1428] py-2 pl-8 pr-9 text-xs font-medium text-amber-300 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm py-2 pl-8 pr-9 text-xs font-medium text-amber-300 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
               />
               <button
                 type="button"
@@ -261,7 +261,7 @@ export default function ManagerRegistryPanel({
               value={targetInstitution.id}
               disabled={!isSuperAdmin}
               onChange={(e) => setInstitutionId(e.target.value)}
-              className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-xs font-medium text-white disabled:opacity-65 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs font-medium text-white disabled:opacity-65 focus:border-indigo-500 focus:outline-none"
             >
               {institutions.map((inst) => (
                 <option key={inst.id} value={inst.id}>
@@ -279,7 +279,7 @@ export default function ManagerRegistryPanel({
               value={isInstitutionAdmin ? 'Şube Yöneticisi' : role}
               disabled={isInstitutionAdmin}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-xs font-medium text-white disabled:opacity-65 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs font-medium text-white disabled:opacity-65 focus:border-indigo-500 focus:outline-none"
             >
               {isSuperAdmin && (
                 <option value="Kurum Yöneticisi">
@@ -309,7 +309,7 @@ export default function ManagerRegistryPanel({
                   'Kurum Yöneticisi'
                 }
                 onChange={(e) => setBranch(e.target.value)}
-                className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-xs font-medium text-white disabled:opacity-65 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-lg border border-slate-800 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-2 text-xs font-medium text-white disabled:opacity-65 focus:border-indigo-500 focus:outline-none"
               >
                 {(isInstitutionAdmin ? 'Şube Yöneticisi' : role) ===
                 'Kurum Yöneticisi' ? (
@@ -343,7 +343,7 @@ export default function ManagerRegistryPanel({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="E-posta (Opsiyonel — boş bırakılırsa otomatik üretilir)"
-              className="w-full rounded-lg border border-slate-800/80 bg-[#0d1428] px-3 py-1.5 text-[11px] text-slate-300 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-800/80 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-1.5 text-[11px] text-slate-300 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
             />
           </div>
           <div>
@@ -353,7 +353,7 @@ export default function ManagerRegistryPanel({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Telefon (Opsiyonel — Örn: 05XX XXX XX XX)"
-              className="w-full rounded-lg border border-slate-800/80 bg-[#0d1428] px-3 py-1.5 text-[11px] text-slate-300 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-800/80 bg-[#0d1428]/25 backdrop-blur-sm px-3 py-1.5 text-[11px] text-slate-300 placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
             />
           </div>
         </div>

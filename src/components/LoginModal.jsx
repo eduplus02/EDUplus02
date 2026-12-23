@@ -201,7 +201,7 @@ export default function LoginModal({
       aria-labelledby="login-dialog-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-sm"
     >
-      <div className="w-full max-w-lg rounded-2xl border border-indigo-500/30 bg-[#0b1020] p-4 sm:p-6 shadow-2xl max-h-[95vh] overflow-y-auto">
+      <div className="w-full max-w-lg rounded-2xl border border-indigo-500/30 bg-[#0b1020]/30 backdrop-blur-md p-4 sm:p-6 shadow-2xl max-h-[95vh] overflow-y-auto">
         <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3.5">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600/20 text-indigo-400">
@@ -254,7 +254,7 @@ export default function LoginModal({
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Örn: superadmin veya ahmet.koc"
-                className="w-full rounded-xl border border-slate-800 bg-[#080d1a] py-2.5 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm py-2.5 pl-9 pr-3 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
               />
             </div>
           </div>
@@ -275,7 +275,7 @@ export default function LoginModal({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Belirlenen şifreyi girin"
-                className="w-full rounded-xl border border-slate-800 bg-[#080d1a] py-2.5 pl-9 pr-9 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-xl border border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm py-2.5 pl-9 pr-9 text-xs text-white placeholder-slate-500 focus:border-indigo-500 focus:outline-none"
               />
               <button
                 type="button"
@@ -294,7 +294,7 @@ export default function LoginModal({
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-800 bg-[#080d1a] text-indigo-600 focus:ring-indigo-500"
+                  className="w-4 h-4 rounded border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm text-indigo-600 focus:ring-indigo-500"
                 />
                 <span className="text-xs text-slate-300">Beni Hatırla</span>
               </label>
@@ -306,7 +306,7 @@ export default function LoginModal({
                 type="checkbox"
                 checked={kvkkAccepted}
                 onChange={(e) => setKvkkAccepted(e.target.checked)}
-                className="mt-0.5 w-4 h-4 rounded border-slate-800 bg-[#080d1a] text-indigo-600 focus:ring-indigo-500"
+                className="mt-0.5 w-4 h-4 rounded border-slate-800 bg-[#080d1a]/25 backdrop-blur-sm text-indigo-600 focus:ring-indigo-500"
               />
               <label htmlFor="kvkk-checkbox" className="text-[11px] leading-relaxed text-slate-400">
                 <button
@@ -334,7 +334,7 @@ export default function LoginModal({
         {/* KVKK Metni Modal */}
         {showKvkkModal && (
           <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-            <div className="w-full max-w-md rounded-2xl border border-indigo-500/30 bg-[#0b1020] p-5 shadow-2xl">
+            <div className="w-full max-w-md rounded-2xl border border-indigo-500/30 bg-[#0b1020]/30 backdrop-blur-md p-5 shadow-2xl">
               <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
                 <div className="flex items-center gap-2 text-indigo-400">
                   <FileText className="h-5 w-5" />
