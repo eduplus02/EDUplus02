@@ -1255,33 +1255,10 @@ export function MessagesPanel({
           </div>
         </div>
 
-        <div className="mb-4 grid grid-cols-1 gap-3 rounded-xl border border-slate-800/80 bg-[#080d1a] p-3.5 md:grid-cols-3">
+        <div className="mb-4 rounded-xl border border-slate-800/80 bg-[#080d1a] p-3.5">
           <div>
             <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              1. Öğrenci / Veli Kaydı Seçin
-            </label>
-            <select
-              value={selectedStudentName}
-              onChange={(e) => {
-                setSelectedStudentName(e.target.value);
-                setActiveConvId('');
-              }}
-              className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
-            >
-              {(availableStudents.length > 0
-                ? availableStudents
-                : institution.students || []
-              ).map((s) => (
-                <option key={s.id} value={s.name}>
-                  {s.name} ({s.branch})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="md:col-span-2">
-            <label className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              2. Mesajlaşmak İstediğiniz Kişiyi Seçin
+              Mesajlaşmak İstediğiniz Kişiyi Seçin
             </label>
             <select
               value={activeRecipient?.id || ''}
