@@ -199,9 +199,9 @@ export default function LoginModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="login-dialog-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 sm:p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 sm:p-4 backdrop-blur-sm"
     >
-      <div className="w-full max-w-lg rounded-2xl border border-indigo-500/30 bg-[#0b1020]/30 backdrop-blur-md p-4 sm:p-6 shadow-2xl max-h-[95vh] overflow-y-auto">
+      <div className="w-full max-w-lg rounded-2xl border border-indigo-500/30 bg-[#0b1020]/20 backdrop-blur-md p-4 sm:p-6 shadow-2xl max-h-[95vh] overflow-y-auto">
         <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3.5">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600/20 text-indigo-400">
@@ -334,7 +334,7 @@ export default function LoginModal({
         {/* KVKK Metni Modal */}
         {showKvkkModal && (
           <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-            <div className="w-full max-w-md rounded-2xl border border-indigo-500/30 bg-[#0b1020]/30 backdrop-blur-md p-5 shadow-2xl">
+            <div className="w-full max-w-md rounded-2xl border border-indigo-500/30 bg-[#0b1020]/20 backdrop-blur-md p-5 shadow-2xl">
               <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
                 <div className="flex items-center gap-2 text-indigo-400">
                   <FileText className="h-5 w-5" />

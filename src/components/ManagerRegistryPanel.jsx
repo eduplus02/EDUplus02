@@ -145,7 +145,7 @@ export default function ManagerRegistryPanel({
   };
 
   return (
-    <div className="rounded-2xl border border-indigo-500/30 bg-[#0b1020]/30 backdrop-blur-md p-6 shadow-xl">
+    <div className="rounded-2xl border border-indigo-500/30 bg-[#0b1020]/20 backdrop-blur-md p-6 shadow-xl">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
         <div>
           <h3 className="flex items-center gap-2 text-base font-bold text-white">

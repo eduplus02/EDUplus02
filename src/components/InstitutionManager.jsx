@@ -149,7 +149,7 @@ export default function InstitutionManager({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-6 shadow-xl">
+    <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/20 backdrop-blur-md p-6 shadow-xl">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">

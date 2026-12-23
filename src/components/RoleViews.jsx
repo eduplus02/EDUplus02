@@ -159,7 +159,7 @@ export function OverviewDashboard({
         <button
           type="button"
           onClick={() => onNavigate('students')}
-          className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-5 text-left transition hover:border-indigo-500/40"
+          className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/20 backdrop-blur-md p-5 text-left transition hover:border-indigo-500/40"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-400">
@@ -176,7 +176,7 @@ export function OverviewDashboard({
         <button
           type="button"
           onClick={() => onNavigate('attendance')}
-          className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-5 text-left transition hover:border-indigo-500/40"
+          className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/20 backdrop-blur-md p-5 text-left transition hover:border-indigo-500/40"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-400">
@@ -196,7 +196,7 @@ export function OverviewDashboard({
           <button
             type="button"
             onClick={() => onNavigate('accounting')}
-            className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-5 text-left transition hover:border-indigo-500/40"
+            className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/20 backdrop-blur-md p-5 text-left transition hover:border-indigo-500/40"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-400">
@@ -213,7 +213,7 @@ export function OverviewDashboard({
             </div>
           </button>
         ) : (
-          <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-5">
+          <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/20 backdrop-blur-md p-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-400">
                 Finansal Veriler
@@ -233,7 +233,7 @@ export function OverviewDashboard({
           <button
             type="button"
             onClick={() => onNavigate('accounting')}
-            className="rounded-2xl border border-rose-500/25 bg-[#0b1020]/30 backdrop-blur-md p-5 text-left transition hover:border-rose-500/50"
+            className="rounded-2xl border border-rose-500/25 bg-[#0b1020]/20 backdrop-blur-md p-5 text-left transition hover:border-rose-500/50"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-rose-300">
@@ -252,7 +252,7 @@ export function OverviewDashboard({
           <button
             type="button"
             onClick={() => onNavigate('messages')}
-            className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-5 text-left transition hover:border-indigo-500/40"
+            className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/20 backdrop-blur-md p-5 text-left transition hover:border-indigo-500/40"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-slate-400">
@@ -271,7 +271,7 @@ export function OverviewDashboard({
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-5 lg:col-span-5">
+        <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/20 backdrop-blur-md p-5 lg:col-span-5">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-sm font-bold text-white">
               Bugünün Dersleri ({todayTr}) & Aktif Program
@@ -305,7 +305,7 @@ export function OverviewDashboard({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-5 lg:col-span-4">
+        <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/20 backdrop-blur-md p-5 lg:col-span-4">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-sm font-bold text-white">
               Son Deneme Sınavı Sonuçları
@@ -338,7 +338,7 @@ export function OverviewDashboard({
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-2xl border border-indigo-500/25 bg-[#0b1020]/30 backdrop-blur-md p-5 lg:col-span-3">
+        <div className="flex flex-col justify-between rounded-2xl border border-indigo-500/25 bg-[#0b1020]/20 backdrop-blur-md p-5 lg:col-span-3">
           <div>
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-white">
@@ -444,7 +444,7 @@ export function TeachersPanel({
   };
 
   return (
-    <div className="space-y-5 rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-6">
+    <div className="space-y-5 rounded-2xl border border-slate-800/80 bg-[#0b1020]/20 backdrop-blur-md p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="flex items-center gap-2 text-base font-bold text-white">
@@ -1270,7 +1270,7 @@ export function MessagesPanel({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-indigo-500/30 bg-[#0b1020]/30 backdrop-blur-md p-6">
+      <div className="rounded-2xl border border-indigo-500/30 bg-[#0b1020]/20 backdrop-blur-md p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="flex items-center gap-2 text-base font-bold text-white">
@@ -1695,7 +1695,7 @@ export function MessagesPanel({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] max-w-3xl overflow-hidden rounded-2xl border border-slate-700 bg-[#0b1020]/30 backdrop-blur-md p-3"
+            className="max-h-[90vh] max-w-3xl overflow-hidden rounded-2xl border border-slate-700 bg-[#0b1020]/20 backdrop-blur-md p-3"
           >
             <div className="mb-2 flex items-center justify-between text-xs text-slate-300">
               <span className="font-semibold">{previewImage.name}</span>

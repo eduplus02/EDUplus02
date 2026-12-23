@@ -665,7 +665,7 @@ const eligibleStudents = useMemo(() => {
   ].includes(activeRole);
 
   return (
-    <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-6 shadow-xl">
+    <div className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/20 backdrop-blur-md p-6 shadow-xl">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
         <div>
           <h3 className="text-base font-bold text-white">
@@ -1093,7 +1093,7 @@ const eligibleStudents = useMemo(() => {
                   <th className="px-4 py-3 text-right whitespace-nowrap">İşlem</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70 bg-[#0b1020]/30 backdrop-blur-md">
+              <tbody className="divide-y divide-slate-800/70 bg-[#0b1020]/20 backdrop-blur-md">
                 {students.map((stu) => {
                   const totalL = Number(stu.totalLessons) || 32;
                   const usedL = Number(stu.usedLessons) || 0;
@@ -1516,7 +1516,7 @@ const eligibleStudents = useMemo(() => {
                   </thead>
                   <tbody>
                     {uniqueTimeSlots.map((slot) => (
-                      <tr key={slot} className="bg-[#0b1020]/30 backdrop-blur-md">
+                      <tr key={slot} className="bg-[#0b1020]/20 backdrop-blur-md">
                         <td className="border-b border-r border-slate-800 px-3 py-2.5 font-semibold whitespace-nowrap text-slate-300">
                           {slot}
                         </td>
@@ -1588,7 +1588,7 @@ const eligibleStudents = useMemo(() => {
                       )}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70 bg-[#0b1020]/30 backdrop-blur-md">
+                  <tbody className="divide-y divide-slate-800/70 bg-[#0b1020]/20 backdrop-blur-md">
                     {lessons.map((l) => (
                       <tr key={l.id || `${l.title}-${l.day}-${l.time}`} className="hover:bg-slate-900/50">
                         <td className="px-4 py-2.5 font-semibold text-white">{l.title}</td>
@@ -2300,7 +2300,7 @@ const eligibleStudents = useMemo(() => {
                   <th className="px-4 py-3 text-right">İşlem</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70 bg-[#0b1020]/30 backdrop-blur-md">
+              <tbody className="divide-y divide-slate-800/70 bg-[#0b1020]/20 backdrop-blur-md">
                 {exams.map((ex) => (
                   <tr key={ex.id} className="hover:bg-slate-900/50">
                     <td className="px-4 py-3 text-slate-400">{ex.date}</td>

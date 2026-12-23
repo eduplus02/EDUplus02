@@ -513,20 +513,12 @@ export default function App() {
 
   // 🎨 Arkaplan fotoğrafını uygula
   useEffect(() => {
-    if (activeInstitution?.backgroundUrl) {
-      document.body.style.backgroundImage = `url(${activeInstitution.backgroundUrl})`;
-      document.body.style.backgroundSize = 'cover';
-      document.body.style.backgroundPosition = 'center';
-      document.body.style.backgroundAttachment = 'fixed';
-      document.body.style.backgroundRepeat = 'no-repeat';
-    } else {
-      document.body.style.backgroundImage = '';
-      document.body.style.backgroundSize = '';
-      document.body.style.backgroundPosition = '';
-      document.body.style.backgroundAttachment = '';
-      document.body.style.backgroundRepeat = '';
-    }
-  }, [activeInstitution?.backgroundUrl]);
+    document.body.style.backgroundImage = "url('/logo-bg.jpg')";
+    document.body.style.backgroundSize = 'cover';
+    document.body.style.backgroundPosition = 'center';
+    document.body.style.backgroundAttachment = 'fixed';
+    document.body.style.backgroundRepeat = 'no-repeat';
+  }, []);
 
   // ==================== HANDLERS ====================
   const handleSelectInstitution = (institutionId) => {
@@ -1424,7 +1416,7 @@ export default function App() {
   if (supabaseError) {
     return (
       <div className="min-h-screen bg-[#060913] flex items-center justify-center p-4">
-        <div className="max-w-md rounded-2xl border border-rose-500/30 bg-[#0b1020]/30 backdrop-blur-md p-6">
+        <div className="max-w-md rounded-2xl border border-rose-500/30 bg-[#0b1020]/20 backdrop-blur-md p-6">
           <h2 className="text-lg font-bold text-rose-400">Bağlantı Hatası</h2>
           <p className="mt-2 text-sm text-slate-300">{supabaseError}</p>
           <button
@@ -1443,7 +1435,7 @@ export default function App() {
     if (isAuthenticated) {
       return (
         <div className="min-h-screen bg-[#060913] flex items-center justify-center p-4">
-          <div className="max-w-md rounded-2xl border border-slate-700 bg-[#0b1020]/30 backdrop-blur-md p-6 text-center">
+          <div className="max-w-md rounded-2xl border border-slate-700 bg-[#0b1020]/20 backdrop-blur-md p-6 text-center">
             <p className="text-sm text-slate-400">
               Kurum bulunamadı. Yönetici hesabınıza bir kurum atanmadı.
             </p>
@@ -1460,7 +1452,7 @@ export default function App() {
 
     return (
       <div className="min-h-screen bg-[#060913] flex items-center justify-center p-4">
-        <div className="max-w-md rounded-2xl border border-slate-700 bg-[#0b1020]/30 backdrop-blur-md p-6 text-center">
+        <div className="max-w-md rounded-2xl border border-slate-700 bg-[#0b1020]/20 backdrop-blur-md p-6 text-center">
           <p className="text-sm text-slate-400">Devam etmek için lütfen giriş yapın.</p>
           <button
             onClick={() => setIsLoginModalOpen(true)}
@@ -1848,7 +1840,7 @@ export default function App() {
               <div className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-12">
                 <form
                   onSubmit={handleSaveSettings}
-                  className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-4 sm:p-6 xl:col-span-7"
+                  className="rounded-2xl border border-slate-800/80 bg-[#0b1020]/20 backdrop-blur-md p-4 sm:p-6 xl:col-span-7"
                 >
                   <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
                     <div>
@@ -2043,7 +2035,7 @@ export default function App() {
                   </div>
                 </form>
 
-                <div className="flex flex-col justify-between rounded-2xl border border-slate-800/80 bg-[#0b1020]/30 backdrop-blur-md p-4 sm:p-6 xl:col-span-5">
+                <div className="flex flex-col justify-between rounded-2xl border border-slate-800/80 bg-[#0b1020]/20 backdrop-blur-md p-4 sm:p-6 xl:col-span-5">
                   <div>
                     <div className="flex items-center gap-2 text-base font-bold text-white">
                       <Layers className="h-4 w-4 text-indigo-400" />
