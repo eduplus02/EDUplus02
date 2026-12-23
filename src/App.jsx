@@ -511,13 +511,10 @@ export default function App() {
     }
   }, [isSupabaseLoading, isAuthenticated]);
 
-  // 🎨 Arkaplan fotoğrafını uygula
+  // 🎨 Sade arkaplan rengi uygula
   useEffect(() => {
-    document.body.style.backgroundImage = "url('/logo-bg.jpg')";
-    document.body.style.backgroundSize = 'cover';
-    document.body.style.backgroundPosition = 'center';
-    document.body.style.backgroundAttachment = 'fixed';
-    document.body.style.backgroundRepeat = 'no-repeat';
+    document.body.style.backgroundColor = '#f1f5f9';
+    document.body.style.backgroundImage = 'none';
   }, []);
 
   // ==================== HANDLERS ====================
