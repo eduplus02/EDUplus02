@@ -511,10 +511,17 @@ export default function App() {
     }
   }, [isSupabaseLoading, isAuthenticated]);
 
-  // 🎨 Sade arkaplan rengi uygula
+  // 🎨 Şık koyu arkaplan rengi uygula ve bildirim izni iste
   useEffect(() => {
-    document.body.style.backgroundColor = '#f1f5f9';
+    document.body.style.backgroundColor = '#0f172a'; // slate-900
     document.body.style.backgroundImage = 'none';
+
+    // Tarayıcı bildirim izni iste
+    if ('Notification' in window && Notification.permission === 'default') {
+      Notification.requestPermission().then((permission) => {
+        console.log('Bildirim izni:', permission);
+      });
+    }
   }, []);
 
   // ==================== HANDLERS ====================
