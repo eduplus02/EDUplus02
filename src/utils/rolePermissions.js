@@ -101,8 +101,8 @@ export const ROLE_CONFIG = {
   },
   'Veli': {
     title: 'Veli Bilgilendirme Portalı',
-    description: 'Deneme netleri, ders programı ve mesajlaşma; yoklama ve telafi listesi görünmez.',
-    allowedNav: ['overview', 'exams', 'schedule', 'messages'],
+    description: 'Deneme netleri, ders programı, yoklama ve mesajlaşma; telafi listesi görünmez.',
+    allowedNav: ['overview', 'exams', 'attendance', 'schedule', 'messages'],
     canSwitchInstitution: false,
     canManageAllBranches: false,
     canManageManagers: false,

@@ -316,7 +316,6 @@ export default function App() {
       const myStudent = (activeInstitution.students || []).filter(
         (s) => (loggedStudent && s.id === loggedStudent.id) || s.name === childName
       );
-      const childBranch = myStudent[0]?.branch || null;
       const myExams = (activeInstitution.exams || []).filter(
         (e) => e.studentName === childName
       );
@@ -326,22 +325,42 @@ export default function App() {
       const myHomework = (activeInstitution.homeworkThreads || []).filter(
         (h) => h.studentName === childName
       );
+      const rawBranch = myStudent[0]?.branch || '';
+      // Öğrenci birden fazla branş seçmiş olabilir ("," ile birleşmiş)
+      const childBranches = new Set(
+        rawBranch
+          .split(',')
+          .map((b) => b.trim())
+          .filter(Boolean)
+      );
       // Veli yalnızca kendi çocuğunun şubesindeki dersleri görür
-      const myLessons = childBranch
-        ? (activeInstitution.lessons || []).filter((l) => l.branch === childBranch)
-        : [];
+      const myLessons = (activeInstitution.lessons || []).filter(
+        (l) => childBranches.has(l.branch)
+      );
+      // Veli yalnızca kendi çocuğunun branş öğretmenlerini görebilir (mesajlaşma için)
+      const myTeachers = (activeInstitution.teachers || []).filter((t) =>
+        (t.branch || '')
+          .split(',')
+          .map((b) => b.trim())
+          .filter(Boolean)
+          .some((b) => childBranches.has(b))
+      );
+      // Veli kendi çocuğunun yoklama kayıtlarını görür
+      const myAttendance = (activeInstitution.attendance || []).filter(
+        (a) => a.studentName === childName
+      );
 
       return {
         ...activeInstitution,
         students: myStudent,
         exams: myExams,
-        attendance: [],
+        attendance: myAttendance,
         makeupRequests: [],
         lessons: myLessons,
         directConversations: myConversations,
         homeworkThreads: myHomework,
         accounting: [],
-        teachers: [],
+        teachers: myTeachers,
       };
     }
 
@@ -1624,7 +1643,9 @@ export default function App() {
                 {admin.fullName || 'Kullanıcı'}
               </div>
               <div className="truncate text-[11px] text-indigo-300 font-mono">
-                @{activeManager?.username || admin.username || 'admin'}
+                @{activeRole === 'Veli'
+                  ? (admin.username || 'admin')
+                  : (activeManager?.username || admin.username || 'admin')}
               </div>
             </div>
           </div>

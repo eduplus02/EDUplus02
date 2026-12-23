@@ -19,6 +19,7 @@ import {
   CalendarDays,
   List,
   AlertTriangle,
+  X,
   RefreshCw,
   Receipt,
   Sparkles,
@@ -154,6 +155,8 @@ export default function InstitutionDataPanel({
     new Date().toISOString().slice(0, 10)
   );
   const [attendanceHistoryFilter, setAttendanceHistoryFilter] = useState('DAILY');
+  const [selectedHistoryStudent, setSelectedHistoryStudent] = useState('');
+  const [attendanceModalStudent, setAttendanceModalStudent] = useState(null);
 
   const [examTitle, setExamTitle] = useState('');
   const [examStudent, setExamStudent] = useState('');
@@ -363,16 +366,35 @@ const eligibleStudents = useMemo(() => {
     new Set(lessons.map((l) => l.time || '17:00 - 18:30'))
   ).sort((a, b) => a.localeCompare(b));
 
+  const [selectedStudentBranches, setSelectedStudentBranches] = useState(
+    [resolveDefaultBranch()]
+  );
+  const [selectedStudentTeachers, setSelectedStudentTeachers] = useState([]);
+
+  const toggleStudentBranch = (b) =>
+    setSelectedStudentBranches((prev) =>
+      prev.includes(b) ? prev.filter((x) => x !== b) : [...prev, b]
+    );
+
+  const toggleStudentTeacher = (id) =>
+    setSelectedStudentTeachers((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+
   const handleStudentSubmit = studentForm.handleSubmit((data) => {
     if (!rolePermissions.canEditStudents) return;
 
-    const chosenBranch = validBranches.includes(data.branch)
-      ? data.branch
-      : resolveDefaultBranch();
+    const chosenBranches =
+      selectedStudentBranches.length > 0
+        ? selectedStudentBranches
+        : [resolveDefaultBranch()];
+    const chosenBranch = chosenBranches.join(', ');
 
-    const selectedTeacher = (institution.teachers || []).find(
-      (t) => t.id === data.teacherId
+    const selectedTeachers = (institution.teachers || []).filter((t) =>
+      selectedStudentTeachers.includes(t.id)
     );
+    const teacherIds = selectedTeachers.map((t) => t.id);
+    const teacherNames = selectedTeachers.map((t) => t.name).join(', ');
 
     onAddStudent(institution.id, {
       id: `stu-${Date.now()}`,
@@ -388,8 +410,8 @@ const eligibleStudents = useMemo(() => {
       fee: Number(data.fee) || 0,
       paid: Number(data.paid) || 0,
       subject: data.subject,
-      teacherId: data.teacherId,
-      teacherName: selectedTeacher?.name || 'Atanmadı',
+      teacherId: teacherIds.join(', '),
+      teacherName: teacherNames || 'Atanmadı',
       status:
         Number(data.paid) >= Number(data.fee) && Number(data.fee) > 0
           ? 'Tamamlandı'
@@ -399,11 +421,9 @@ const eligibleStudents = useMemo(() => {
     studentForm.reset({
       name: '',
       grade: '12. Sınıf',
-      branch: resolveDefaultBranch(),
       parentPhone: '',
       packageName: 'TYT-AYT Paket',
       subject: (institution.subjects && institution.subjects[0]) || 'Matematik',
-      teacherId: institution.teachers?.[0]?.id || '',
       totalLessons: 32,
       dueDate: new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
       fee: 30000,
@@ -784,14 +804,17 @@ const eligibleStudents = useMemo(() => {
           {rolePermissions.canEditStudents ? (
             <form
               onSubmit={handleStudentSubmit}
-              className="space-y-2.5 rounded-xl border border-slate-800/70 bg-[#080d1a] p-3.5"
+              className="space-y-3 rounded-xl border border-slate-800/70 bg-[#080d1a] p-4"
             >
-              <div className="grid grid-cols-1 gap-2.5 md:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
                 <div>
+                  <label className="mb-1 block text-[11px] font-medium text-slate-400">
+                    Öğrenci Ad Soyad *
+                  </label>
                   <input
                     type="text"
                     {...studentForm.register('name')}
-                    placeholder="Öğrenci Ad Soyad *"
+                    placeholder="Örn: Ali Veli"
                     className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       studentForm.formState.errors.name
                         ? 'border-rose-500'
@@ -806,10 +829,13 @@ const eligibleStudents = useMemo(() => {
                 </div>
 
                 <div>
+                  <label className="mb-1 block text-[11px] font-medium text-slate-400">
+                    Sınıf
+                  </label>
                   <input
                     type="text"
                     {...studentForm.register('grade')}
-                    placeholder="Sınıf (12. Sınıf)"
+                    placeholder="12. Sınıf"
                     className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       studentForm.formState.errors.grade
                         ? 'border-rose-500'
@@ -824,28 +850,13 @@ const eligibleStudents = useMemo(() => {
                 </div>
 
                 <div>
-                  <select
-                    {...studentForm.register('branch')}
-                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
-                  >
-                    {validBranches.map((b) => (
-                      <option key={b} value={b}>
-                        {b}
-                      </option>
-                    ))}
-                  </select>
-                  {studentForm.formState.errors.branch && (
-                    <p className="mt-1 text-[10px] text-rose-400">
-                      {studentForm.formState.errors.branch.message}
-                    </p>
-                  )}
-                </div>
-
-                <div>
+                  <label className="mb-1 block text-[11px] font-medium text-slate-400">
+                    Veli Telefonu
+                  </label>
                   <input
                     type="text"
                     {...studentForm.register('parentPhone')}
-                    placeholder="Veli Telefonu (05XX...)"
+                    placeholder="05XX..."
                     className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       studentForm.formState.errors.parentPhone
                         ? 'border-rose-500'
@@ -858,67 +869,15 @@ const eligibleStudents = useMemo(() => {
                     </p>
                   )}
                 </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-                <div>
-                  <select
-                    {...studentForm.register('subject')}
-                    className={`w-full rounded-lg border bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none ${
-                      studentForm.formState.errors.subject
-                        ? 'border-rose-500'
-                        : 'border-slate-800 focus:border-indigo-500'
-                    }`}
-                  >
-                    {(institution.subjects || ['Matematik']).map((sub) => (
-                      <option key={sub} value={sub}>
-                        Branş: {sub}
-                      </option>
-                    ))}
-                  </select>
-                  {studentForm.formState.errors.subject && (
-                    <p className="mt-1 text-[10px] text-rose-400">
-                      {studentForm.formState.errors.subject.message}
-                    </p>
-                  )}
-                </div>
 
                 <div>
-                  <select
-                    {...studentForm.register('teacherId')}
-                    className={`w-full rounded-lg border bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none ${
-                      studentForm.formState.errors.teacherId
-                        ? 'border-rose-500'
-                        : 'border-slate-800 focus:border-indigo-500'
-                    }`}
-                  >
-                    <option value="">Öğretmen Seçin *</option>
-                    {(institution.teachers || [])
-                      .filter(
-                        (t) =>
-                          !studentForm.watch('subject') ||
-                          t.subject === studentForm.watch('subject')
-                      )
-                      .map((t) => (
-                        <option key={t.id} value={t.id}>
-                          {t.name} ({t.subject})
-                        </option>
-                      ))}
-                  </select>
-                  {studentForm.formState.errors.teacherId && (
-                    <p className="mt-1 text-[10px] text-rose-400">
-                      {studentForm.formState.errors.teacherId.message}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-2.5 md:grid-cols-6">
-                <div className="md:col-span-2">
+                  <label className="mb-1 block text-[11px] font-medium text-slate-400">
+                    Paket Adı
+                  </label>
                   <input
                     type="text"
                     {...studentForm.register('packageName')}
-                    placeholder="Ders Paketi Adı"
+                    placeholder="TYT-AYT Paket"
                     className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                       studentForm.formState.errors.packageName
                         ? 'border-rose-500'
@@ -931,17 +890,104 @@ const eligibleStudents = useMemo(() => {
                     </p>
                   )}
                 </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block text-[11px] font-medium text-slate-400">
+                    Ders (Branş)
+                  </label>
+                  <select
+                    {...studentForm.register('subject')}
+                    className={`w-full rounded-lg border bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:outline-none ${
+                      studentForm.formState.errors.subject
+                        ? 'border-rose-500'
+                        : 'border-slate-800 focus:border-indigo-500'
+                    }`}
+                  >
+                    {(institution.subjects || ['Matematik']).map((sub) => (
+                      <option key={sub} value={sub}>
+                        {sub}
+                      </option>
+                    ))}
+                  </select>
+                  {studentForm.formState.errors.subject && (
+                    <p className="mt-1 text-[10px] text-rose-400">
+                      {studentForm.formState.errors.subject.message}
+                    </p>
+                  )}
+                </div>
 
                 <div>
-                  <div className="flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-1.5 h-full">
-                    <span className="text-[11px] text-slate-400 whitespace-nowrap">Ders:</span>
-                    <input
-                      type="number"
-                      min="1"
-                      {...studentForm.register('totalLessons')}
-                      className="w-full bg-transparent text-xs font-semibold text-white focus:outline-none"
-                    />
+                  <label className="mb-1 block text-[11px] font-medium text-slate-400">
+                    Branş / Şube <span className="text-slate-500">(birden fazla seçilebilir)</span>
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {validBranches.map((b) => {
+                      const active = selectedStudentBranches.includes(b);
+                      return (
+                        <button
+                          key={b}
+                          type="button"
+                          onClick={() => toggleStudentBranch(b)}
+                          className={`rounded-lg border px-3 py-1.5 text-[11px] font-medium transition ${
+                            active
+                              ? 'border-indigo-500 bg-indigo-500/20 text-indigo-200'
+                              : 'border-slate-800 bg-[#0d1428] text-slate-400 hover:border-slate-600'
+                          }`}
+                        >
+                          {active ? '✓ ' : ''}
+                          {b}
+                        </button>
+                      );
+                    })}
                   </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-[11px] font-medium text-slate-400">
+                  Öğretmenler <span className="text-slate-500">(birden fazla seçilebilir)</span>
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {(institution.teachers || [])
+                    .filter(
+                      (t) =>
+                        !studentForm.watch('subject') ||
+                        t.subject === studentForm.watch('subject')
+                    )
+                    .map((t) => {
+                      const active = selectedStudentTeachers.includes(t.id);
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => toggleStudentTeacher(t.id)}
+                          className={`rounded-lg border px-3 py-1.5 text-[11px] font-medium transition ${
+                            active
+                              ? 'border-indigo-500 bg-indigo-500/20 text-indigo-200'
+                              : 'border-slate-800 bg-[#0d1428] text-slate-400 hover:border-slate-600'
+                          }`}
+                        >
+                          {active ? '✓ ' : ''}
+                          {t.name} ({t.subject})
+                        </button>
+                      );
+                    })}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
+                <div>
+                  <label className="mb-1 block text-[11px] font-medium text-slate-400">
+                    Toplam Ders
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    {...studentForm.register('totalLessons')}
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                  />
                   {studentForm.formState.errors.totalLessons && (
                     <p className="mt-1 text-[10px] text-rose-400">
                       {studentForm.formState.errors.totalLessons.message}
@@ -950,13 +996,14 @@ const eligibleStudents = useMemo(() => {
                 </div>
 
                 <div>
-                  <div className="flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-1.5 h-full">
-                    <input
-                      type="date"
-                      {...studentForm.register('dueDate')}
-                      className="w-full bg-transparent text-[11px] text-white focus:outline-none"
-                    />
-                  </div>
+                  <label className="mb-1 block text-[11px] font-medium text-slate-400">
+                    Vade Tarihi
+                  </label>
+                  <input
+                    type="date"
+                    {...studentForm.register('dueDate')}
+                    className="w-full rounded-lg border border-slate-800 bg-[#0d1428] px-2.5 py-2 text-xs text-white focus:border-indigo-500 focus:outline-none"
+                  />
                   {studentForm.formState.errors.dueDate && (
                     <p className="mt-1 text-[10px] text-rose-400">
                       {studentForm.formState.errors.dueDate.message}
@@ -965,51 +1012,64 @@ const eligibleStudents = useMemo(() => {
                 </div>
 
                 {rolePermissions.canViewFinancials ? (
-                  <div>
-                    <div className="flex gap-1.5">
+                  <>
+                    <div>
+                      <label className="mb-1 block text-[11px] font-medium text-slate-400">
+                        Toplam Ücret (TL)
+                      </label>
                       <input
                         type="number"
                         {...studentForm.register('fee')}
-                        placeholder="Ücret"
-                        className={`w-1/2 rounded-lg border bg-[#0d1428] px-2 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                        placeholder="30000"
+                        className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                           studentForm.formState.errors.fee
                             ? 'border-rose-500'
                             : 'border-slate-800 focus:border-indigo-500'
                         }`}
                       />
+                      {studentForm.formState.errors.fee && (
+                        <p className="mt-1 text-[10px] text-rose-400">
+                          {studentForm.formState.errors.fee.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label className="mb-1 block text-[11px] font-medium text-slate-400">
+                        Peşinat (TL)
+                      </label>
                       <input
                         type="number"
                         {...studentForm.register('paid')}
-                        placeholder="Peşinat"
-                        className={`w-1/2 rounded-lg border bg-[#0d1428] px-2 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
+                        placeholder="15000"
+                        className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
                           studentForm.formState.errors.paid
                             ? 'border-rose-500'
                             : 'border-slate-800 focus:border-indigo-500'
                         }`}
                       />
+                      {studentForm.formState.errors.paid && (
+                        <p className="mt-1 text-[10px] text-rose-400">
+                          {studentForm.formState.errors.paid.message}
+                        </p>
+                      )}
                     </div>
-                    {(studentForm.formState.errors.fee || studentForm.formState.errors.paid) && (
-                      <p className="mt-1 text-[10px] text-rose-400 truncate">
-                        {studentForm.formState.errors.fee?.message ||
-                          studentForm.formState.errors.paid?.message}
-                      </p>
-                    )}
-                  </div>
+                  </>
                 ) : (
                   <div className="flex items-center rounded-lg border border-slate-800 bg-[#0d1428] px-3 py-2 text-[11px] text-slate-500">
                     Ücret gizli
                   </div>
                 )}
-
-                <button
-                  type="submit"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50 whitespace-nowrap"
-                  disabled={studentForm.formState.isSubmitting}
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>Öğrenci Ekle</span>
-                </button>
               </div>
+
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50 whitespace-nowrap"
+                disabled={studentForm.formState.isSubmitting}
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Öğrenci Ekle</span>
+              </button>
             </form>
           ) : (
             <div className="flex items-center gap-2 rounded-xl border border-slate-800/70 bg-[#080d1a] px-3.5 py-2.5 text-xs text-slate-400">
@@ -1587,7 +1647,9 @@ const eligibleStudents = useMemo(() => {
                     onChange={(e) => setAccDesc(e.target.value)}
                     placeholder="Açıklama"
                     className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
-                      accDesc.trim() ? '' : 'border-rose-500'
+                      accDesc.trim()
+                        ? 'border-slate-800 focus:border-indigo-500'
+                        : 'border-rose-500'
                     }`}
                   />
                 </div>
@@ -1614,7 +1676,9 @@ const eligibleStudents = useMemo(() => {
                     min={0}
                     placeholder="Tutar"
                     className={`w-full rounded-lg border bg-[#0d1428] px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none ${
-                      accAmount > 0 ? '' : 'border-rose-500'
+                      accAmount > 0
+                        ? 'border-slate-800 focus:border-indigo-500'
+                        : 'border-rose-500'
                     }`}
                   />
                 </div>
@@ -1649,6 +1713,58 @@ const eligibleStudents = useMemo(() => {
                 <div className="mt-2 sm:mt-0">
                   <span className="text-slate-400">Bakiye:</span>
                   <strong className="text-indigo-300 font-bold">{netBalance.toLocaleString('tr-TR')} TL</strong>
+                </div>
+
+                {/* 🔥 Tek tek muhasebe kayıtları (açıklamalarıyla) */}
+                <div className="mt-4 max-h-72 space-y-2 overflow-y-auto pr-1">
+                  {accounting
+                    .slice()
+                    .sort((x, y) => (y.createdAt || '').localeCompare(x.createdAt || ''))
+                    .map((a) => (
+                      <div
+                        key={a.id}
+                        className="flex items-center justify-between gap-2 rounded-lg border border-slate-800/50 bg-[#0d1428] px-3 py-2"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                                a.type === 'Gelir'
+                                  ? 'bg-emerald-500/15 text-emerald-300'
+                                  : 'bg-rose-500/15 text-rose-300'
+                              }`}
+                            >
+                              {a.type}
+                            </span>
+                            <span className="truncate text-xs font-medium text-white">
+                              {a.description}
+                            </span>
+                          </div>
+                          <div className="mt-0.5 truncate text-[10px] text-slate-500">
+                            {a.date} • {a.branch} • {a.receiptNo}
+                          </div>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-2">
+                          <span
+                            className={`text-xs font-bold ${
+                              a.type === 'Gelir' ? 'text-emerald-400' : 'text-rose-400'
+                            }`}
+                          >
+                            {Number(a.amount).toLocaleString('tr-TR')} TL
+                          </span>
+                          {rolePermissions.canEditFinancials && (
+                            <button
+                              type="button"
+                              onClick={() => onRemoveAccounting(institution.id, a.id)}
+                              className="text-slate-500 transition hover:text-rose-400"
+                              title="Kaydı sil"
+                            >
+                              ✕
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
                 </div>
               </div>
             )}
@@ -1785,7 +1901,13 @@ const eligibleStudents = useMemo(() => {
                       Gelmedi: 'border-rose-500/20 bg-rose-500/5 text-rose-400',
                     };
                     return (
-                      <tr key={student.id} className="hover:bg-slate-800/30 transition">
+                      <tr
+                        key={student.id}
+                        className="cursor-pointer transition"
+                        onClick={() => setAttendanceModalStudent({ name: student.name, id: student.id })}
+                        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'rgba(30,41,59,0.3)')}
+                        onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
+                      >
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-3">
                             <div className="flex-shrink-0 h-8 w-8 rounded-full bg-[#0d1428] border border-slate-700/50 flex items-center justify-center">
@@ -1808,25 +1930,34 @@ const eligibleStudents = useMemo(() => {
                         </td>
                         <td className="px-4 py-3 text-center">
                           <div className="flex items-center justify-center gap-2">
-                            {['Katıldı', 'Geç Kaldı', 'Gelmedi'].map((status) => (
-                              <button
-                                key={status}
-                                type="button"
-                                onClick={() =>
-                                  setAttendanceStatuses((prev) => ({
-                                    ...prev,
-                                    [student.id]: status,
-                                  }))
-                                }
-                                className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all duration-200 border ${
-                                  currentStatus === status
-                                    ? statusColors[status]
-                                    : 'border-transparent bg-slate-800/50 text-slate-400 hover:bg-slate-700 hover:text-white'
-                                }`}
+                            {activeRole === 'Veli' ? (
+                              <span
+                                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold border ${statusColors[currentStatus]}`}
                               >
-                                {status === 'Katıldı' ? '✓ Katıldı' : status === 'Geç Kaldı' ? '≈ Geç' : '✗ Gelmedi'}
-                              </button>
-                            ))}
+                                {currentStatus === 'Katıldı' ? '✓ Katıldı' : currentStatus === 'Geç Kaldı' ? '≈ Geç' : '✗ Gelmedi'}
+                              </span>
+                            ) : (
+                              ['Katıldı', 'Geç Kaldı', 'Gelmedi'].map((status) => (
+                                <button
+                                  key={status}
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setAttendanceStatuses((prev) => ({
+                                      ...prev,
+                                      [student.id]: status,
+                                    }));
+                                  }}
+                                  className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition-all duration-200 border ${
+                                    currentStatus === status
+                                      ? statusColors[status]
+                                      : 'border-transparent bg-slate-800/50 text-slate-400 hover:bg-slate-700 hover:text-white'
+                                  }`}
+                                >
+                                  {status === 'Katıldı' ? '✓ Katıldı' : status === 'Geç Kaldı' ? '≈ Geç' : '✗ Gelmedi'}
+                                </button>
+                              ))
+                            )}
                           </div>
                         </td>
                       </tr>
@@ -1836,57 +1967,75 @@ const eligibleStudents = useMemo(() => {
               </table>
             </div>
 
-            <div className="border-t border-slate-800/50 bg-[#0c1224]/50 px-4 py-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex flex-col gap-1">
-                  <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-                    Özet
-                  </span>
-                  <div className="flex items-center gap-3 text-xs">
-                    <span className="text-emerald-400 font-bold">
-                      {Object.values(attendanceStatuses).filter((s) => s === 'Katıldı').length} Katıldı
+            {activeRole !== 'Veli' && (
+              <div className="border-t border-slate-800/50 bg-[#0c1224]/50 px-4 py-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+                      Özet
                     </span>
-                    <span className="text-indigo-400 font-bold">
-                      {Object.values(attendanceStatuses).filter((s) => s === 'Geç Kaldı').length} Geç Kaldı
+                    <div className="flex items-center gap-3 text-xs">
+                      <span className="text-emerald-400 font-bold">
+                        {Object.values(attendanceStatuses).filter((s) => s === 'Katıldı').length} Katıldı
+                      </span>
+                      <span className="text-indigo-400 font-bold">
+                        {Object.values(attendanceStatuses).filter((s) => s === 'Geç Kaldı').length} Geç Kaldı
+                      </span>
+                      <span className="text-rose-400 font-bold">
+                        {Object.values(attendanceStatuses).filter((s) => s === 'Gelmedi').length} Gelmedi
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-slate-400 text-xs">
+                      {students.length} öğrenci
                     </span>
-                    <span className="text-rose-400 font-bold">
-                      {Object.values(attendanceStatuses).filter((s) => s === 'Gelmedi').length} Gelmedi
-                    </span>
+                    <button
+                      type="button"
+                      disabled={!selectedAttendanceLesson || students.length === 0}
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50 disabled:hover:bg-indigo-600"
+                      onClick={handleSaveAttendance}
+                    >
+                      Kaydet
+                    </button>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-slate-400 text-xs">
-                    {students.length} öğrenci
-                  </span>
-                  <button
-                    type="button"
-                    disabled={!selectedAttendanceLesson || students.length === 0}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50 disabled:hover:bg-indigo-600"
-                    onClick={handleSaveAttendance}
-                  >
-                    Kaydet
-                  </button>
-                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Geçmiş Kayıtlar Tablosu */}
           <div className="mt-4 rounded-xl border border-slate-800/70 bg-[#080d1a] overflow-hidden">
             <div className="border-b border-slate-800/50 bg-[#0c1224]/50 px-4 py-2.5">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <h4 className="font-bold text-white text-sm">
                   <List className="h-4 w-4 mr-2 text-indigo-400" />
                   Yoklama Geçmişi
                 </h4>
-                <select
-                  value={attendanceHistoryFilter}
-                  onChange={(e) => setAttendanceHistoryFilter(e.target.value)}
-                  className="rounded-lg border border-slate-800 bg-[#0d1428] px-2 py-1 text-xs text-white focus:outline-none"
-                >
-                  <option value="DAILY">Günlük</option>
-                  <option value="ALL">Tümü</option>
-                </select>
+                <div className="flex gap-2">
+                  <select
+                    value={attendanceHistoryFilter}
+                    onChange={(e) => setAttendanceHistoryFilter(e.target.value)}
+                    className="rounded-lg border border-slate-800 bg-[#0d1428] px-2 py-1 text-xs text-white focus:outline-none"
+                  >
+                    <option value="DAILY">Günlük</option>
+                    <option value="ALL">Tümü</option>
+                  </select>
+                  {activeRole !== 'Veli' && (
+                    <select
+                      value={selectedHistoryStudent}
+                      onChange={(e) => setSelectedHistoryStudent(e.target.value)}
+                      className="rounded-lg border border-slate-800 bg-[#0d1428] px-2 py-1 text-xs text-white focus:outline-none"
+                    >
+                      <option value="">Tüm Öğrenciler</option>
+                      {(students || []).map((s) => (
+                        <option key={s.id} value={s.name}>
+                          {s.name}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
               </div>
             </div>
             <div className="overflow-x-auto">
@@ -1912,8 +2061,12 @@ const eligibleStudents = useMemo(() => {
                     const records =
                       attendanceHistoryFilter === 'DAILY'
                         ? dailyAttendanceRecords
-                        : institution.attendance || [];
-                    if (records.length === 0) {
+                        : attendance;
+                    const filteredRecords =
+                      selectedHistoryStudent && selectedHistoryStudent !== ''
+                        ? records.filter((a) => a.studentName === selectedHistoryStudent)
+                        : records;
+                    if (filteredRecords.length === 0) {
                       return (
                         <tr>
                           <td colSpan="4" className="px-4 py-4 text-center text-slate-500 text-xs">
@@ -1922,7 +2075,7 @@ const eligibleStudents = useMemo(() => {
                         </tr>
                       );
                     }
-                    return records.map((a) => (
+                    return filteredRecords.map((a) => (
                       <tr
                         key={`${a.date}-${a.studentId}-${a.lessonTitle}`}
                         className="hover:bg-slate-800/30 transition"
@@ -2077,6 +2230,101 @@ const eligibleStudents = useMemo(() => {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      )}
+
+      {/* Öğrenci Yoklama Geçmişi Modal */}
+      {attendanceModalStudent && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          onClick={() => setAttendanceModalStudent(null)}
+        >
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setAttendanceModalStudent(null)}
+          />
+          <div
+            className="relative max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-slate-800 bg-[#0d1428] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sticky top-0 flex items-center justify-between border-b border-slate-800 bg-[#0d1428] px-4 py-3">
+              <div className="flex items-center gap-2">
+                <CalendarCheck className="h-4 w-4 text-indigo-400" />
+                <h3 className="text-sm font-bold text-white">
+                  {attendanceModalStudent.name} — Yoklama Geçmişi
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAttendanceModalStudent(null)}
+                className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {(() => {
+              const records = (institution.attendance || []).filter(
+                (a) => a.studentName === attendanceModalStudent.name
+              );
+              if (records.length === 0) {
+                return (
+                  <div className="px-4 py-10 text-center text-sm text-slate-500">
+                    Bu öğrenci için henüz yoklama kaydı bulunmuyor.
+                  </div>
+                );
+              }
+              return (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs">
+                    <thead>
+                      <tr className="border-b border-slate-800/50">
+                        <th className="px-4 py-2.5 text-left text-slate-400 font-semibold text-[10px] uppercase tracking-wider">Tarih</th>
+                        <th className="px-4 py-2.5 text-left text-slate-400 font-semibold text-[10px] uppercase tracking-wider">Ders</th>
+                        <th className="px-4 py-2.5 text-left text-slate-400 font-semibold text-[10px] uppercase tracking-wider">Şube</th>
+                        <th className="px-4 py-2.5 text-center text-slate-400 font-semibold text-[10px] uppercase tracking-wider">Durum</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/50">
+                      {records.map((a) => (
+                        <tr key={`${a.date}-${a.studentId}-${a.lessonTitle}`} className="hover:bg-slate-800/30 transition">
+                          <td className="px-4 py-2.5 text-slate-300">{a.date}</td>
+                          <td className="px-4 py-2.5 text-slate-300">{a.lessonTitle}</td>
+                          <td className="px-4 py-2.5 text-slate-300">{a.branch || '—'}</td>
+                          <td className="px-4 py-2.5 text-center">
+                            <span
+                              className={`inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-medium ${
+                                a.status === 'Katıldı'
+                                  ? 'border-emerald-500/30 bg-emerald-500/5 text-emerald-400'
+                                  : a.status === 'Geç Kaldı'
+                                  ? 'border-indigo-500/30 bg-indigo-500/5 text-indigo-400'
+                                  : 'border-rose-500/30 bg-rose-500/5 text-rose-400'
+                              }`}
+                            >
+                              {a.status}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            })()}
+
+            <div className="flex items-center justify-between border-t border-slate-800 px-4 py-3">
+              <span className="text-[11px] text-slate-500">
+                Toplam {(institution.attendance || []).filter((a) => a.studentName === attendanceModalStudent.name).length} kayıt
+              </span>
+              <button
+                type="button"
+                onClick={() => setAttendanceModalStudent(null)}
+                className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-700"
+              >
+                Kapat
+              </button>
+            </div>
           </div>
         </div>
       )}
