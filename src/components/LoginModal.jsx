@@ -199,7 +199,7 @@ export default function LoginModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="login-dialog-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 sm:p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
     >
       <div className="w-full max-w-lg rounded-2xl border border-indigo-500/30 bg-[#0b1020]/20 backdrop-blur-md p-4 sm:p-6 shadow-2xl max-h-[95vh] overflow-y-auto">
         <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-3.5">

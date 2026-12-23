@@ -131,7 +131,7 @@ export default function App() {
   const [activeNav, setActiveNav] = useState('overview');
   const [searchQuery, setSearchQuery] = useState('');
   const [branchFilter, setBranchFilter] = useState('ALL');
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(true);
   const [isChangePasswordOpen, setIsChangePasswordOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [adminNameInput, setAdminNameInput] = useState(admin.fullName);
@@ -1404,7 +1404,7 @@ export default function App() {
 
   if (isSupabaseLoading) {
     return (
-      <div className="min-h-screen bg-[#060913] flex items-center justify-center">
+      <div className="min-h-screen bg-transparent flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-500 mx-auto"></div>
           <p className="mt-4 text-sm text-slate-400">Veriler yükleniyor...</p>
@@ -1415,7 +1415,7 @@ export default function App() {
 
   if (supabaseError) {
     return (
-      <div className="min-h-screen bg-[#060913] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-transparent flex items-center justify-center p-4">
         <div className="max-w-md rounded-2xl border border-rose-500/30 bg-[#0b1020]/20 backdrop-blur-md p-6">
           <h2 className="text-lg font-bold text-rose-400">Bağlantı Hatası</h2>
           <p className="mt-2 text-sm text-slate-300">{supabaseError}</p>
@@ -1434,7 +1434,7 @@ export default function App() {
     // Oturum var ama kurum yok → gerçek hata; oturum yoksa giriş ekranına düş
     if (isAuthenticated) {
       return (
-        <div className="min-h-screen bg-[#060913] flex items-center justify-center p-4">
+        <div className="min-h-screen bg-transparent flex items-center justify-center p-4">
           <div className="max-w-md rounded-2xl border border-slate-700 bg-[#0b1020]/20 backdrop-blur-md p-6 text-center">
             <p className="text-sm text-slate-400">
               Kurum bulunamadı. Yönetici hesabınıza bir kurum atanmadı.
@@ -1451,16 +1451,7 @@ export default function App() {
     }
 
     return (
-      <div className="min-h-screen bg-[#060913] flex items-center justify-center p-4">
-        <div className="max-w-md rounded-2xl border border-slate-700 bg-[#0b1020]/20 backdrop-blur-md p-6 text-center">
-          <p className="text-sm text-slate-400">Devam etmek için lütfen giriş yapın.</p>
-          <button
-            onClick={() => setIsLoginModalOpen(true)}
-            className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
-          >
-            Giriş Yap
-          </button>
-        </div>
+      <div className="min-h-screen bg-transparent flex items-center justify-center p-4">
         <LoginModal
           isOpen={isLoginModalOpen}
           onClose={() => setIsLoginModalOpen(false)}
