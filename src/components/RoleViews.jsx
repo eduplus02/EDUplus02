@@ -1259,6 +1259,33 @@ export function MessagesPanel({
                     ))}
                 </optgroup>
               )}
+              {recipientOptions.filter((r) => r.role === 'Veli').length >
+                0 && (
+                <optgroup label="👨‍👩‍👧 Veli Kayıtları">
+                  {recipientOptions
+                    .filter((r) => r.role === 'Veli')
+                    .map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.name} — {r.detail}
+                      </option>
+                    ))}
+                </optgroup>
+              )}
+              {recipientOptions.filter((r) => r.role === 'Kurum Yöneticisi')
+                .length > 0 && (
+                <optgroup label="🏛️ Kurum Yöneticileri">
+                  {recipientOptions
+                    .filter((r) => r.role === 'Kurum Yöneticisi')
+                    .map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.name} — {r.detail}
+                      </option>
+                    ))}
+                </optgroup>
+              )}
+              {recipientOptions.length === 0 && (
+                <option value="">Seçilecek kişi bulunamadı</option>
+              )}
             </select>
           </div>
         </div>

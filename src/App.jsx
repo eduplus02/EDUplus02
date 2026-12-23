@@ -350,12 +350,16 @@ export default function App() {
         (a) => a.studentName === childName
       );
 
+      const myMakeup = (activeInstitution.makeupRequests || []).filter(
+        (m) => m.studentName === childName
+      );
+
       return {
         ...activeInstitution,
         students: myStudent,
         exams: myExams,
         attendance: myAttendance,
-        makeupRequests: [],
+        makeupRequests: myMakeup,
         lessons: myLessons,
         directConversations: myConversations,
         homeworkThreads: myHomework,
@@ -1643,7 +1647,7 @@ export default function App() {
                 {admin.fullName || 'Kullanıcı'}
               </div>
               <div className="truncate text-[11px] text-indigo-300 font-mono">
-                @{activeRole === 'Veli'
+                @{activeRole === 'Veli' || activeRole === 'Öğretmen'
                   ? (admin.username || 'admin')
                   : (activeManager?.username || admin.username || 'admin')}
               </div>
@@ -1846,8 +1850,10 @@ export default function App() {
                         {admin.fullName}
                       </h2>
                       <p className="text-xs text-slate-400">
-                        @{activeManager?.username || admin.username} •{' '}
-                        {rolePermissions.title}
+                        @{activeRole === 'Veli' || activeRole === 'Öğretmen'
+                          ? (admin.username || 'admin')
+                          : (activeManager?.username || admin.username)}{' '}
+                        • {rolePermissions.title}
                       </p>
                     </div>
                     <span className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-300">
