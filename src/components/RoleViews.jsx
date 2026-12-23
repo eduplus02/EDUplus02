@@ -803,6 +803,39 @@ export function MessagesPanel({
         });
       });
 
+      // 2. Öğretmenin branşındaki şube yöneticileri
+      const teacherBranch =
+        loggedTeacher?.branch ||
+        (activeManager?.id === activeManagerId ? activeManager.branch : null) ||
+        institution.activeBranch ||
+        '';
+      const teacherBranches = new Set(
+        teacherBranch
+          .split(',')
+          .map((b) => b.trim())
+          .filter(Boolean)
+      );
+      const teacherBranchLabel = teacherBranches.size
+        ? [...teacherBranches][0]
+        : institution.activeBranch;
+
+      const teacherBranchManagers = (managers || []).filter(
+        (m) =>
+          m.role === 'Şube Yöneticisi' &&
+          (m.institutionId === institution.id || m.institutionId === 'ALL') &&
+          (teacherBranches.has(m.branch) || m.branch === 'ALL')
+      );
+
+      teacherBranchManagers.forEach((m) => {
+        list.push({
+          id: m.id,
+          name: m.fullName,
+          role: 'Şube Yöneticisi',
+          branch: m.branch === 'ALL' ? teacherBranchLabel : m.branch,
+          detail: `${m.branch === 'ALL' ? teacherBranchLabel : m.branch} Şube Yöneticisi`,
+        });
+      });
+
       return list;
     }
 
@@ -1197,12 +1230,19 @@ export function MessagesPanel({
             <h3 className="flex items-center gap-2 text-base font-bold text-white">
               <MessageSquare className="h-4 w-4 text-indigo-400" />
               <span>
-                Veli — Öğretmen & Şube Yöneticisi Birebir Mesajlaşma
+                {activeRole === 'Veli'
+                  ? 'Veli — Öğretmen & Şube Yöneticisi Birebir Mesajlaşma'
+                  : activeRole === 'Öğretmen'
+                  ? 'Öğretmen — Veli & Şube Yöneticisi Birebir Mesajlaşma'
+                  : `${activeRole} — Birebir Mesajlaşma`}
               </span>
             </h3>
             <p className="text-xs text-slate-400">
-              Veli istediği öğretmeni veya şube yöneticisini seçerek doğrudan
-              mesajlaşabilir; fotoğraf, PDF ve çalışma dosyası gönderebilir.
+              {activeRole === 'Veli'
+                ? 'Veli istediği öğretmeni veya şube yöneticisini seçerek doğrudan mesajlaşabilir; fotoğraf, PDF ve çalışma dosyası gönderebilir.'
+                : activeRole === 'Öğretmen'
+                ? 'Öğretmen velileri ve şube yöneticisini seçerek doğrudan mesajlaşabilir; fotoğraf, PDF ve çalışma dosyası gönderebilir.'
+                : 'İstediğiniz kişiyi seçerek doğrudan mesajlaşabilir; fotoğraf, PDF ve çalışma dosyası gönderebilirsiniz.'}
             </p>
           </div>
 
