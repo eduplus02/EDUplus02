@@ -992,7 +992,20 @@ export function MessagesPanel({
     null;
 
   const directConversations = (institution.directConversations || []).filter(
-    (c) => branchFilter === 'ALL' || c.branch === branchFilter
+    (c) => {
+      if (branchFilter !== 'ALL' && c.branch !== branchFilter) return false;
+      if (activeRole === 'Veli') {
+        return !selectedStudentName || c.studentName === selectedStudentName;
+      }
+      if (activeRole === 'Öğretmen') {
+        return recipientOptions.some(
+          (o) =>
+            c.recipientId === o.id ||
+            (c.studentName && o.name === `${c.studentName} Velisi`)
+        );
+      }
+      return true;
+    }
   );
 
   const [activeConvId, setActiveConvId] = useState(
